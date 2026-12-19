@@ -1,5 +1,7 @@
 # create-photo-flipbook-ui
 
+简体中文 | [English](README.en.md)
+
 编辑型摄影书（photo zine / photobook）创作技能包，以及一个用它做出来的真实项目——《雾都 · 重庆》项目记录。
 
 **在线试读（GitHub Pages）**：<https://zhoumengyang17.github.io/create-photo-flipbook-ui/>
