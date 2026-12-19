@@ -73,7 +73,10 @@ create-photo-flipbook-ui/
 ## 分享与下载
 
 - **在线翻页**：<https://zhoumengyang17.github.io/create-photo-flipbook-ui/>（GitHub Pages，首次加载约 54 MB，建议 Wi-Fi 下打开）
-- **Release 打包下载**：[最新版本发布页](https://github.com/zhoumengyang17/create-photo-flipbook-ui/releases/latest)提供成品 HTML（中文文件名）、3D 纸片包（约 377 MB）、逐页高清包（约 741 MB）
+- **Release 打包下载**（[v2026-11-29 发布页](https://github.com/zhoumengyang17/create-photo-flipbook-ui/releases/tag/v2026-11-29)，附 SHA-256 校验）。为兼容命令行与各系统解压，附件为 ASCII 文件名，中文原名见 Release 资产标签：
+  - [`wudu-chongqing-photobook-2x-20261129.html`](https://github.com/zhoumengyang17/create-photo-flipbook-ui/releases/latest/download/wudu-chongqing-photobook-2x-20261129.html) — 成品翻页书单文件（约 54 MiB，超清 2×，无外部依赖）
+  - [`wudu-chongqing-3d-paper-pages-20261129.zip`](https://github.com/zhoumengyang17/create-photo-flipbook-ui/releases/latest/download/wudu-chongqing-3d-paper-pages-20261129.zip) — 3D 透明纸片包（约 377 MiB，39 张 PNG + 封面封底）
+  - [`wudu-chongqing-pages-hd-20261129.zip`](https://github.com/zhoumengyang17/create-photo-flipbook-ui/releases/latest/download/wudu-chongqing-pages-hd-20261129.zip) — 逐页高清包（约 707 MiB，单页/跨页/纸片/索引）
 - **离线单文件**：[`docs/index.html`](docs/index.html)（约 54 MB，无外部依赖；在 GitHub 文件页右上角点 **Download raw file** 下载，双击即可在浏览器阅读）
 - **预览长图**：[76 页总览](project-records/05_预览图/总览_76页.jpg) ・ [3D 纸片总览](project-records/05_预览图/总览_39张3D.jpg)
 
