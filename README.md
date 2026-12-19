@@ -31,9 +31,22 @@ create-photo-flipbook-ui/
 └── assets/3d-book/          3D hardcover flipbook runtime (three.js + paper textures + fonts + book-data.js)
 ```
 
-Install: copy the whole `create-photo-flipbook-ui/` (and optionally `photo-zine-flipbook/`) into the skills directory of any AI client that supports Skills, e.g. `~/.agents/skills/`, `~/.claude/skills/` or Doubao's user skill directory. The entry point is each directory's `SKILL.md`.
+## Install
 
-Requirements: Python 3 + Pillow. For preview, serve over local HTTP (`python -m http.server`) rather than opening `assets/3d-book/index.html` via `file://` (Three.js textures are blocked by CORS). The semantic search in `photo_library.py` needs an external photo-search engine; without it, fall back to "browse folders + generate contact sheets with `make_contact_sheet.py`".
+### Claude Code (plugin marketplace, recommended)
+
+```text
+/plugin marketplace add zhoumengyang17/create-photo-flipbook-ui
+/plugin install create-photo-flipbook-ui@create-photo-flipbook-ui
+```
+
+### Manual install (any Agent Skills–compatible client)
+
+Copy the whole `create-photo-flipbook-ui/` (and optionally `photo-zine-flipbook/`) into the skills directory of any AI client that supports Skills, e.g. `~/.agents/skills/`, `~/.claude/skills/` or Doubao's user skill directory. The entry point is each directory's `SKILL.md`. Keep the folder name identical to the `name` field in `SKILL.md`.
+
+### Requirements
+
+Python 3.10+ with Pillow and numpy (`python -m pip install -r requirements.txt`; opencv-python optional). For preview, serve over local HTTP (`python -m http.server`) rather than opening `assets/3d-book/index.html` via `file://` (Three.js textures are blocked by CORS). The semantic search in `photo_library.py` needs an external photo-search engine; without it, fall back to "browse folders + generate contact sheets with `make_contact_sheet.py`".
 
 > Provenance: this skill comes from upstream <https://github.com/HaichaoLihc/create-photo-flipbook-ui> (`skills/create-photo-flipbook-ui`). This repository is the locally installed edition with additional notes in `LOCAL-ENV.md`.
 

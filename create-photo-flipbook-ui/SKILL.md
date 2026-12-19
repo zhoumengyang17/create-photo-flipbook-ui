@@ -1,6 +1,15 @@
 ---
 name: create-photo-flipbook-ui
-description: Create editorial photo zines and photobooks by exploring creative concepts, editing and composing photographs into pages, generating every spread with ImageGen, and building a local 3D hardcover book. Use for photobooks, photo zines, and artist books from photos, image folders, or visual references.
+license: MIT
+description: >-
+  Create editorial photo zines and photobooks by exploring creative concepts,
+  editing and composing photographs into pages, generating every spread with
+  ImageGen, and building a local 3D hardcover book. Use for photobooks, photo
+  zines, and artist books from photos, image folders, or visual references.
+compatibility: >-
+  Python 3.10+ with Pillow (photo_library.py also needs the external
+  photo-search engine); preview needs a local HTTP server (file:// fails
+  CORS); spread generation requires the ImageGen tool.
 ---
 
 # Photobook Art Direction

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "create-photo-flipbook-ui",
+  "description": "Agent Skills for creating editorial photobooks (photo zines) and a local 3D hardcover flipbook: art direction, spread generation, page-level revisions and a WebGL book runtime",
+  "owner": {
+    "name": "zhoumengyang17"
+  },
+  "metadata": {
+    "description": "Two photobook Agent Skills: create-photo-flipbook-ui (creative direction, spread generation with ImageGen, 3D hardcover book UI) and photo-zine-flipbook (production conventions, page-level revisions, versioning, local-serve acceptance)",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "create-photo-flipbook-ui",
+      "description": "Editorial photobook skills: create-photo-flipbook-ui (upstream, MIT) and photo-zine-flipbook (production workflow)",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./create-photo-flipbook-ui",
+        "./photo-zine-flipbook"
+      ]
+    }
+  ]
+}

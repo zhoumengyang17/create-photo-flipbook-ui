@@ -1,36 +1,36 @@
-# 版权与许可说明（NOTICE）
+# Copyright and License Notice (NOTICE)
 
-本仓库是「技能代码 + 个人摄影书项目记录」的混合仓库，不同部分适用不同条款。
+This repository is a mixed repository of "skill code + personal photobook project records"; different parts are governed by different terms.
 
-## 1. 代码：MIT
+## 1. Code: MIT
 
-以下**源代码与配置文件**适用根目录 [`LICENSE`](LICENSE) 的 MIT 许可，Copyright (c) 2026 zhoumengyang17：
+The following **source code and configuration files** are under the MIT License in the root [`LICENSE`](LICENSE), Copyright (c) 2026 zhoumengyang17:
 
-- `photo-zine-flipbook/`（本地摄影书工程技能）；
-- 仓库根的整理脚本、配置与文档排版结构（不含下条所列媒体与项目记录）。
+- `photo-zine-flipbook/` (the local photobook engineering skill);
+- the repo-root housekeeping scripts, configuration and document layout structure (excluding the media and project records listed below).
 
-## 2. 上游技能：MIT（第三方）
+## 2. Upstream skill: MIT (third party)
 
-`create-photo-flipbook-ui/` 来自上游项目
-<https://github.com/HaichaoLihc/create-photo-flipbook-ui>，
-MIT License，Copyright (c) 2026 Haichao Li；其许可证全文保留在
-[`create-photo-flipbook-ui/LICENSE`](create-photo-flipbook-ui/LICENSE)。
-该目录内随附的第三方运行时（three.js、Oswald 字体等）沿用其各自许可：
+`create-photo-flipbook-ui/` comes from the upstream project
+<https://github.com/HaichaoLihc/create-photo-flipbook-ui>,
+MIT License, Copyright (c) 2026 Haichao Li; the full license text is kept in
+[`create-photo-flipbook-ui/LICENSE`](create-photo-flipbook-ui/LICENSE).
+The third-party runtime bundled in that directory (three.js, Oswald fonts etc.) keeps its own licenses:
 
-- `assets/vendor/three-r128.min.js`：MIT，见 `THREE-LICENSE.txt`；
-- `assets/fonts/`（Oswald）：SIL Open Font License 1.1，见 `OFL.txt`。
+- `assets/vendor/three-r128.min.js`: MIT, see `THREE-LICENSE.txt`;
+- `assets/fonts/` (Oswald): SIL Open Font License 1.1, see `OFL.txt`.
 
-## 3. 摄影作品、成品与项目记录：保留所有权利（不适用 MIT）
+## 3. Photographs, finished work and project records: all rights reserved (not covered by MIT)
 
-以下内容**不属于 MIT 许可范围**，未经授权不得转载、商用、二次发布或用于训练数据集：
+The following content is **not covered by the MIT license** and may not be reproduced, used commercially, redistributed or used in training datasets without authorization:
 
-- `docs/index.html`（《雾都 · 重庆》成品翻页书，含全部页面图像与排版）；
-- `project-records/` 下的全部文档、表格、CSV、预览图（含 `05_预览图/` 两张总览）；
-- README 中引用的书页截图与摄影素材；
-- GitHub Release 中附带的成品 HTML、逐页导出图、透明纸片包等二进制资产。
+- `docs/index.html` (the finished 《雾都 · 重庆》 flipbook, including all page images and layout);
+- all documents, tables, CSV and preview images under `project-records/` (including the two overviews in `05_预览图/`);
+- book-page screenshots and photographic material referenced in the README;
+- binary assets attached to GitHub Releases: the finished HTML, per-page export images, transparent paper-cutout packs etc.
 
-其中照片（含人物肖像）著作权归原拍摄者所有；部分人物页（p8、p14、p21、p22，页名 m292–m295）经过换脸合成处理，仅作个人作品展示。如权利人认为公开内容涉及肖像、著作权或其他权益问题，请通过 GitHub Issues 联系，将及时移除相关内容。
+Photographs (including portraits) remain the copyright of their original photographers; some character pages (p8, p14, p21, p22; page names m292–m295) were face-swapped/composited, for personal showcase only. If a rights holder believes public content involves portrait, copyright or other rights issues, please contact via GitHub Issues and the content will be removed promptly.
 
-## 4. 大文件说明
+## 4. Large files
 
-逐页高清包与 3D 纸片包体积较大，不纳入 Git 仓库，仅通过 GitHub Release 附件分发；文件内容与 `project-records/` 中的索引、说明一致，版权状态同第 3 条。
+The per-page HD pack and the 3D paper-cutout pack are large and not committed to Git; they are distributed only as GitHub Release attachments. Their contents match the index and notes in `project-records/`; their copyright status is the same as section 3.

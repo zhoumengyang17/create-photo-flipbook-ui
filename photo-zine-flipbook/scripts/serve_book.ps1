@@ -4,11 +4,11 @@ param(
   [switch]$NoOpen
 )
 
-# 通用本地预览服务：只用 Windows 自带 HttpListener，不需要 python/node。
-# 用法： powershell -File serve_book.ps1 -Root book_v7 -Port 4185
+# Generic local preview server: uses only Windows' built-in HttpListener — no python/node needed.
+# Usage: powershell -File serve_book.ps1 -Root book_v7 -Port 4185
 $root = if ([IO.Path]::IsPathRooted($Root)) { $Root } else { Join-Path $PSScriptRoot $Root }
 if (-not (Test-Path -LiteralPath (Join-Path $root "index.html"))) {
-  Write-Host "找不到 $root\index.html，请确认 -Root 指向书目录（含 index.html）"
+  Write-Host "Cannot find $root\index.html - make sure -Root points to the book directory (containing index.html)"
   exit 1
 }
 $rootFull = [IO.Path]::GetFullPath($root)
@@ -18,15 +18,15 @@ $listener.Prefixes.Add("http://127.0.0.1:$Port/")
 try {
   $listener.Start()
 } catch {
-  Write-Host "端口 $Port 启动失败：$($_.Exception.Message)"
-  Write-Host "换一个端口： powershell -File serve_book.ps1 -Root $Root -Port 4186"
+  Write-Host "Failed to start port $Port : $($_.Exception.Message)"
+  Write-Host "Try another port: powershell -File serve_book.ps1 -Root $Root -Port 4186"
   exit 1
 }
 
 $url = "http://127.0.0.1:$Port/index.html"
 Write-Host ""
 Write-Host "  $root  ->  $url"
-Write-Host "  关闭这个窗口即停止预览。"
+Write-Host "  Close this window to stop the preview."
 Write-Host ""
 if (-not $NoOpen) { Start-Process $url }
 

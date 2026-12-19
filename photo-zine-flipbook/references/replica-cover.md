@@ -1,59 +1,59 @@
-# 旧版封面像素级复刻
+# Pixel-Level Replica of an Old Cover
 
-用户说"封面要和某一版完全一样，只改书名"时，这是唯一正确的做法。
+When the user says "the cover must be exactly the same as some edition, only change the title", this is the only correct way.
 
-## 1. 找对底图（最关键的一步）
+## 1. Find the right base image (the most critical step)
 
-一个版本通常有两套"封面"：
+One edition usually has two sets of "covers":
 
-| 资产 | 是什么 | 能不能用 |
+| Asset | What it is | Usable? |
 |---|---|---|
-| `assets_vN/spreads/cover_vN.jpg` | 书壳俯拍合成图，四周带 20–30px 桌面白 | **不能**。贴到 3D 封面板上就是一圈白边 |
-| `book_vN/assets/pages/cover-right.png` | 网页里实际在用的封面页，纸铺满到边 | **用这个** |
-| `book_vN/assets/pages/cover-left.png` | 网页里实际在用的封底页 | 封底用这个 |
+| `assets_vN/spreads/cover_vN.jpg` | top-down composite of the book shell, with 20–30px desk white on all sides | **No**. Stuck on the 3D cover board it becomes a ring of white edge |
+| `book_vN/assets/pages/cover-right.png` | the cover page the web book actually uses, paper fills to the edge | **Use this** |
+| `book_vN/assets/pages/cover-left.png` | the back cover page the web book actually uses | Use for the back cover |
 
-判断方法：`probe` 一张图四边的均值。`row y=0` 是 241,241,241 中性灰白 = 背景；`y=40` 是 235,224,208 暖纸 = 页面。
+How to tell: `probe` the mean of the four edges. `row y=0` at 241,241,241 neutral gray-white = background; `y=40` at 235,224,208 warm paper = page.
 
-## 2. 测量目标文字框
+## 2. Measure the target text box
 
 ```python
-# 找文字 bbox：与纸色差异 > 阈值，取行/列范围
+# find text bbox: difference from paper color > threshold, take row/col range
 paper = (232,220,202)
 mask = (|img-paper|.sum(2) > 30)
 bbox = (cols.min(), rows.min(), cols.max(), rows.max())
 ```
 
-记录：书名 bbox、日期串 bbox（分开数字段与中文段，宽度不同）、纸色、墨色（取字形最深处，通常 `(66,58,47)`，不是纯黑）。
+Record: title bbox, date string bbox (split digit segment and Chinese segment — different widths), paper color, ink color (sample the deepest glyph pixel, usually `(66,58,47)`, not pure black).
 
-## 3. 抹字补纸（`scripts/retouch_paper.py`）
+## 3. Erase text and restore paper (`scripts/retouch_paper.py`)
 
-流程：
-1. 目标框 `inpaint` 掉字形（`cv2.inpaint` TELEA，`thr≈20`，`grow≈5`）。
-2. 低频：inpaint 结果 `GaussianBlur(sigma≈9)`。**不要直接用 inpaint 的像素**，TELEA 会偏亮，出现白斑。
-3. 高频：从同页空纸块取 `img - blur(img)`，把这层纤维叠回低频上。
-4. 整框替换（不是只换字形像素），框边羽化 5px，最后做一次亮度对齐（整框均值贴合周围纸面）。
+Flow:
+1. `inpaint` the glyphs inside the target box (`cv2.inpaint` TELEA, `thr≈20`, `grow≈5`).
+2. Low frequency: `GaussianBlur(sigma≈9)` on the inpaint result. **Do not use the inpaint pixels directly** — TELEA skews bright and leaves white blotches.
+3. High frequency: take `img - blur(img)` from an empty paper patch on the same page, overlay that fiber layer back onto the low frequency.
+4. Replace the whole box (not only glyph pixels), feather the box edge 5px, finally align brightness (box mean matches surrounding paper).
 
-只换字形像素会留下旧字的浅灰雾状轮廓，放大一眼看出。整框替换 + 羽化才干净。
+Replacing only glyph pixels leaves a pale gray ghost outline of the old glyphs, obvious when zoomed. Whole-box replacement + feathering is clean.
 
-## 4. 写字
+## 4. Write the text
 
-- 手写体：`F(FONT_HAND, 112)`，逐字竖排，`gap=140`，起点按目标 bbox 左上角往内收 18px。
-- 印刷体：用 `draw_fitted`——按目标墨迹框反推字号，把字渲染到临时图，测量 bbox，再缩放贴回去。这样字宽字高与旧版一致（例：数字 61×21、中文 67×26）。
-- 墨色不要用纯黑，用取样得到的 `(66,58,47)`；字芯保留一点纸纹（把纸纹图以 `opacity≈0.35` 叠在字上）。
+- Handwritten font: `F(FONT_HAND, 112)`, per-character vertical, `gap=140`, start point inset 18px from the target bbox top-left.
+- Printed font: use `draw_fitted` — derive the font size backwards from the target ink box, render to a temp image, measure bbox, then scale and paste back. That way glyph width/height match the old edition (e.g. digits 61×21, Chinese 67×26).
+- Ink color not pure black — use the sampled `(66,58,47)`; keep a little paper texture in the glyph core (overlay the paper fiber image on the text at `opacity≈0.35`).
 
-## 5. 封白边（页面顶部/左侧的裁切残留）
+## 5. Sealing white edges (crop residue at page top/left)
 
-旧版页面顶部常有 2–9px 中性白（`243,243,243`），左侧 0–9px 也白。贴到 3D 板上会被 `wrapBlur` 拉成一条亮边。
+Old pages often have 2–9px neutral white (`243,243,243`) at the top and 0–9px at the left. On the 3D board `wrapBlur` stretches it into a bright edge.
 
-做法：镜像封纸——把 `y=8..16` 的纸带翻转贴到 `y=0..8`，左侧同理；再横向模糊 3px 让接缝消失。封完四边量出来都应是纸色，不是 250 的白。
+Method: mirror-seal the paper — flip the paper band at `y=8..16` onto `y=0..8`, same on the left; then blur horizontally 3px to hide the seam. After sealing, all four edges should measure as paper color, not 250 white.
 
-## 6. 3D 里剩下的"白"是什么
+## 6. What the remaining "white" in 3D is
 
-- **书口切边**：`book.js` 的 `ribbonGeometry()` 用 `EDGE_TINTS` 上色，默认偏冷偏亮（`#f6efe2`）。改成暖、暗一档（`#e9e0cf … #ded3c1`）就不刺眼，但不要压成灰色，否则像脏纸。
-- **板边高光**：`BEV=0.0045` 的圆角反射，属于实体书结构，无解，不要试图修图解决。
-- 用户说"还是一圈白边"时，先用 `probe` 分别量：图边缘、切边条、桌面，再决定改哪一层。
+- **Page-edge cut**: `ribbonGeometry()` in `book.js` colors with `EDGE_TINTS`, default cool and bright (`#f6efe2`). Change to one notch warmer and darker (`#e9e0cf … #ded3c1`) — less glaring, but don't push to gray or it looks like dirty paper.
+- **Board-edge highlight**: the rounded-corner reflection of `BEV=0.0045` is part of physical book structure — no fix, don't try to solve it in image editing.
+- When the user says "still a ring of white edge", first `probe` separately: image edge, cut-edge strip, desk — then decide which layer to change.
 
-## 7. 复刻后的自检
+## 7. Self-check after the replica
 
-- 平面：新旧两版叠差（`ImageChops.difference`），差异应只在书名/日期区。
-- 3D：截图 4 倍放大看封面上沿与左沿，确认没有 1px 以上的非纸色带。
+- Flat: difference between new and old versions (`ImageChops.difference`) should be only in the title/date area.
+- 3D: screenshot zoomed 4× at the top and left cover edges — no non-paper strip wider than 1px.

@@ -1,0 +1,12 @@
+# Python dependencies for the photobook skills (Python 3.10+)
+#
+# create-photo-flipbook-ui/scripts/make_contact_sheet.py   — Pillow
+# create-photo-flipbook-ui/scripts/photo_library.py        — Pillow, numpy (+ the external photo-search engine, not on PyPI)
+# photo-zine-flipbook/scripts/render_spreads.py            — Pillow, numpy
+# photo-zine-flipbook/scripts/retouch_paper.py             — Pillow, numpy (opencv-python optional: cleaner inpainting)
+# photo-zine-flipbook/scripts/verify_book.py               — Pillow
+#
+# Install: python -m pip install -r requirements.txt
+Pillow>=10.0
+numpy>=1.24
+# opencv-python  # optional

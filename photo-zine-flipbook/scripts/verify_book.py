@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""校验一本 3D 翻页书是否完整：book-data.js 引用的页都存在、尺寸正确、id 唯一。
+"""Validate that a 3D flipbook is complete: every page referenced by book-data.js exists, sizes are right, ids are unique.
 
-用法：
+Usage:
     python verify_book.py <book_dir> [--expect-spreads 33] [--page 940x1254]
 """
 import argparse
@@ -20,7 +20,7 @@ def load_book_data(path):
     try:
         return json.loads(body)
     except json.JSONDecodeError:
-        # book-data.js 里可能有尾逗号/注释，做一次最小清洗
+        # book-data.js may contain trailing commas/comments; do a minimal cleanup
         body = re.sub(r"//.*", "", body)
         body = re.sub(r",(\s*[}\]])", r"\1", body)
         return json.loads(body)
@@ -52,10 +52,10 @@ def main():
 
     dup = sorted({i for i in ids if ids.count(i) > 1})
     if dup:
-        errors.append(f"重复 id: {dup}")
+        errors.append(f"duplicate ids: {dup}")
 
     if a.expect_spreads and len(data["spreads"]) != a.expect_spreads:
-        errors.append(f"spread 数 {len(data['spreads'])} != 期望 {a.expect_spreads}")
+        errors.append(f"spread count {len(data['spreads'])} != expected {a.expect_spreads}")
 
     missing, wrong = [], []
     for f in files:
@@ -67,14 +67,14 @@ def main():
             if im.size != (pw, ph):
                 wrong.append(f"{f} {im.size}")
 
-    print(f"书: {root}")
-    print(f"跨页: {len(data['spreads'])}  页文件: {len(files)}  页尺寸要求: {pw}x{ph}")
+    print(f"book: {root}")
+    print(f"spreads: {len(data['spreads'])}  page files: {len(files)}  required page size: {pw}x{ph}")
     if missing:
-        print("缺失:", *missing, sep="\n  ")
+        print("missing:", *missing, sep="\n  ")
     if wrong:
-        print("尺寸不对:", *wrong, sep="\n  ")
+        print("wrong size:", *wrong, sep="\n  ")
     if errors:
-        print("结构问题:", *errors, sep="\n  ")
+        print("structure issues:", *errors, sep="\n  ")
     if missing or wrong or errors:
         sys.exit(1)
     print("OK")

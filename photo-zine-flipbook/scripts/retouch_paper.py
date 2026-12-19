@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-"""纸纹补字：抹掉旧版的字，同时把纸纤维补回去。
+"""Paper-texture retouch: erase old-edition glyphs and restore the paper fiber.
 
-用法（作为模块）：
+Usage (as a module):
     from retouch_paper import repaint
     im = repaint(im, (62, 64, 200, 336), paper=(232, 220, 202))
 
-自测：
+Self-test:
     python retouch_paper.py --src cover-right.png --box 62,64,200,336 --out cleaned.jpg
 """
 import argparse
@@ -35,7 +35,7 @@ def _grow(mask, grow):
 def _inpaint(arr, mask):
     if cv2 is not None:
         return cv2.inpaint(arr, mask, 3, cv2.INPAINT_TELEA)
-    # 降级：中值滤波反复几次
+    # fallback: repeat median filter a few times
     im = Image.fromarray(arr)
     for _ in range(6):
         im = im.filter(ImageFilter.MedianFilter(9))
@@ -43,7 +43,7 @@ def _inpaint(arr, mask):
 
 
 def _paper_highfreq(arr, paper, box, pad=24):
-    """从目标框外取一块同页净纸，提取高频纤维（img - blur）。"""
+    """Take a clean paper patch on the same page outside the box and extract high-frequency fiber (img - blur)."""
     h, w = arr.shape[:2]
     x0, y0, x1, y1 = box
     bw, bh = x1 - x0, y1 - y0
@@ -55,7 +55,7 @@ def _paper_highfreq(arr, paper, box, pad=24):
 
 
 def _edge_plane(arr, box, inset=6, band=4):
-    """用框外四边的低频拼一个双线性面，替换框内的低频，避免亮度/渐变错位。"""
+    """Interpolate a bilinear surface from the low-frequency edges outside the box to replace the inside low frequency, avoiding brightness/gradient mismatch."""
     h, w = arr.shape[:2]
     x0, y0, x1, y1 = box
 
@@ -76,10 +76,10 @@ def _edge_plane(arr, box, inset=6, band=4):
 
 
 def repaint(im, box, paper, thr=20, grow=5, feather=9, hi_gain=0.9, hi_offset=0.0):
-    """把 box 内的字抹掉并补回纸纹，返回新图（不修改原图）。
+    """Erase the text inside box and restore paper texture; returns a new image (does not modify the input).
 
-    低频用框外四边插值出来的面（不会被字染色，也不会有亮度台阶），
-    高频用同页净纸的纤维，最后用从框内向外扩散的 soft mask 混合。
+    Low frequency comes from a surface interpolated from the four outside edges (not tinted by glyphs, no brightness step);
+    high frequency comes from clean paper fiber on the same page; finally blended with a soft mask spreading outward from the box.
     """
     arr = np.array(im.convert("RGB"))
     h, w = arr.shape[:2]
@@ -87,7 +87,7 @@ def repaint(im, box, paper, thr=20, grow=5, feather=9, hi_gain=0.9, hi_offset=0.
     crop = arr[y0:y1, x0:x1].copy()
 
     mask = _grow(_ink_mask(crop, paper, thr), grow)
-    filled = _inpaint(crop, mask)  # 仅用于确认字被抹平；低频不用它
+    filled = _inpaint(crop, mask)  # only used to confirm text is flattened; low frequency does not use it
 
     plane = _edge_plane(arr, (x0, y0, x1, y1))
     hi = _paper_highfreq(arr, paper, (x0, y0, x1, y1)) * hi_gain + hi_offset

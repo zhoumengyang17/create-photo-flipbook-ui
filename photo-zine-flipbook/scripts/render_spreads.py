@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""跨页渲染骨架（1880×1254 / 中线 940 / 切页 940×1254）。
+"""Spread rendering skeleton (1880×1254 / center line 940 / split pages 940×1254).
 
-真实项目用法：把本文件复制成 work_<ver>/cqbuild.py，读 plan_<ver>.py 的 PLAN，
-每跨页按 choices.json 选 a/b，调 getattr(book, LAYOUTS[layout])()。
+Real-project usage: copy this file to work_<ver>/cqbuild.py, read PLAN from plan_<ver>.py,
+pick a/b per spread per choices.json, call getattr(book, LAYOUTS[layout])().
 
-自测：python render_spreads.py --demo demo.jpg
+Self-test: python render_spreads.py --demo demo.jpg
 """
 import os
 import sys
@@ -32,7 +32,7 @@ _cache = {}
 
 
 def F(path, size):
-    """字体路径是字符串；取字号必须 F(FONT_X, size)，不能 FONT_X(size)。"""
+    """Font paths are strings; to get a sized font you must call F(FONT_X, size), never FONT_X(size)."""
     key = (path, size)
     if key not in _cache:
         try:
@@ -43,7 +43,7 @@ def F(path, size):
 
 
 def fit(im, box, center=(0.5, 0.5), zoom=1.0):
-    """cover 裁切：保持比例填满 box。"""
+    """Cover crop: keep aspect ratio and fill the box."""
     w, h = box[2] - box[0], box[3] - box[1]
     sw, sh = im.size
     s = max(w / sw, h / sh) * zoom
@@ -55,7 +55,7 @@ def fit(im, box, center=(0.5, 0.5), zoom=1.0):
 
 
 def text_block(d, xy, text, font_path, size, fill, maxw, maxh, lh, gap=0):
-    """按字符宽度折行。"""
+    """Wrap lines by character width."""
     f = F(font_path, size)
     lines, cur = [], ""
     for ch in text.replace("\\n", "\n"):
@@ -87,7 +87,7 @@ class Book:
         self.cv = Image.new("RGB", (W, H), CHAR if self.dark else PAPER)
         self.d = ImageDraw.Draw(self.cv)
 
-    # ---- 基础 ----
+    # ---- basics ----
     def photo(self, im, box, center=(0.5, 0.45), keyline=False):
         if im is None:
             return
@@ -111,7 +111,7 @@ class Book:
         self.d.text((MID, y), self.it.get("date", ""), font=F(FONT_MONO, 9),
                     fill=color or MUTED, anchor="ma")
 
-    # ---- 版式 ----
+    # ---- layouts ----
     def lay_title(self):
         d = self.d
         d.text((68, 62), "PHOTOBOOK / 2026.03", font=F(FONT_MONO, 10), fill=MUTED)
@@ -119,7 +119,7 @@ class Book:
         d.line((94, 704, 356, 704), fill=AMBER, width=2)
         self.img_at(0, (MID, 0, W, H), center=(0.5, 0.42))
         d.line((939, 0, 939, H), fill=(35, 32, 28), width=2)
-        # 图注压在照片暗部，不加底块
+        # caption sits in the photo's dark area — no backing block
         d.text((1864, 1181), self.it.get("stamp", ""), font=F(FONT_SANS, 10),
                fill=(236, 229, 215), anchor="ra")
         self.pnum(light=True)
@@ -203,7 +203,7 @@ def _demo(out):
         a[:, :, 1] = np.linspace(30, 60, 900)[:, None]
         a[:, :, 2] = 70 + rng.integers(0, 25, (900, 1200))
         imgs.append(Image.fromarray(a))
-    item = dict(text="这是底部字条：一行说明。\n第二行。", date="03.05 · 20:13",
+    item = dict(text="This is the bottom strip: one line of caption.\nSecond line.", date="03.05 · 20:13",
                 opts=dict(), layout="cinema", imgs=imgs)
     b = Book(item, 0)
     b.lay_cinema()
