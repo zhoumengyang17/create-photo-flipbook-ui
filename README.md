@@ -1,0 +1,69 @@
+# create-photo-flipbook-ui
+
+编辑型摄影书（photo zine / photobook）创作技能包，以及一个用它做出来的真实项目——《雾都 · 重庆》项目记录。
+
+| 目录 | 内容 |
+| --- | --- |
+| [`create-photo-flipbook-ui/`](create-photo-flipbook-ui/SKILL.md) | 主技能：探索创意方向 → 规划整书节奏 → 用 ImageGen 逐跨页生成 → 装配成本地 3D 硬壳翻页书 |
+| [`photo-zine-flipbook/`](photo-zine-flipbook/SKILL.md) | 姊妹技能：母版 / 切页命名、改页升版、五端同步、起服务验收等摄影书工程规程 |
+| [`project-records/`](project-records/README.md) | 《雾都 · 重庆》项目记录（v1 → v7 → v82 → v218/v219 → v227 无风险版 → 逐页 / 3D 纸片）：创作方向、编排计划、版本说明、审查与整改、清单索引、总览图 |
+| [`docs/index.html`](docs/index.html) | 成品：《雾都 · 重庆》无风险版 2× 超清单文件 3D 翻页书（37 跨页 / 74 页，约 54 MB，单文件离线可开；也用作 GitHub Pages 在线试读页） |
+
+## 技能：create-photo-flipbook-ui
+
+把一组照片做成一本书：先读照片、找创意方向，再把整书当成一件作品去排——封面、扉页、呼吸页、中段、后记——每个跨页都作为完整版面生成，最后装进 `assets/3d-book` 3D 硬壳运行时。
+
+```
+create-photo-flipbook-ui/
+├── SKILL.md                 技能入口
+├── LOCAL-ENV.md             本机运行环境说明（Python、本地 HTTP 预览、无头截图自检）
+├── agents/openai.yaml
+├── references/              创作方向、默认风格、整书节奏、跨页生成、书稿编辑、图片库
+├── scripts/                 make_contact_sheet.py / photo_library.py
+└── assets/3d-book/          3D 硬壳翻页书运行时（three.js + 纸张纹理 + 字体 + book-data.js）
+```
+
+安装：把整个 `create-photo-flipbook-ui/`（以及可选的 `photo-zine-flipbook/`）放进任意支持 Skill 的 AI 客户端技能目录，如 `~/.agents/skills/`、`~/.claude/skills/` 或豆包的用户技能目录。入口文件是各自目录下的 `SKILL.md`。
+
+依赖：Python 3 + Pillow；预览请走本地 HTTP 服务（`python -m http.server`），不要用 `file://` 直接打开 `assets/3d-book/index.html`（Three.js 纹理会被 CORS 拦截）。`photo_library.py` 的语义检索需要外部 photo-search 引擎，未安装时可退回「浏览文件夹 + make_contact_sheet.py 出联络表」。
+
+> 来源说明：本技能上游为 <https://github.com/HaichaoLihc/create-photo-flipbook-ui>（`skills/create-photo-flipbook-ui`），本仓库为本地安装版并附 `LOCAL-ENV.md` 补充说明。
+
+## 项目：《雾都 · 重庆》
+
+2026 年 3 月，只有重庆的摄影书。37 个跨页 / 74 页（＋封面、封底），主色是「雾白纸 ↔ 墨黑纸」，命题是**白天的雾把城市藏起来，夜里的灯把它交还**。全书 0 张 AI 生成图，人物肖像页做了换脸合成处理（p8、p14、p21、p22，页名 m292–m295）。
+
+### 时间线
+
+| 日期 | 里程碑 |
+| --- | --- |
+| 2026-11-20 | v1 试排（9 跨页）→ v2（32 跨页，奶油纸＋舷窗封面）→ v3（48 跨页）→ v4（56 跨页，书法字＋长文）→ v5（56 跨页，真实照片版）→ v6（56 跨页，封面二版）→ **v7**（33 跨页 / 66 页，只在重庆，0 张 AI） |
+| 2026-11-22 | v7 统一版：全本统一奶油纸、统一照片长边与边距、正文统一思源宋体 27pt |
+| 2026-11-26 | 全书审查（16 项客观问题 + 7 项编排取舍）→ 整改（A6/B5/C5 全部落地，v180）→ 换脸升版 v218 / v219（37 跨页 / 74 页，五端同步）→ 全量归档 |
+| 2026-11-27 | v219 交接；v225–v227 超清 2× 单文件翻页版 |
+| 2026-11-29 | 「无风险版」（与 v227 同一文件，SHA-256 一致）逐页导出：76 单页 PNG、37 跨页 JPG、39 张透明底纸片；3D 纸片 39 张透明 PNG |
+
+### 项目记录导览
+
+`project-records/` 按「设计 → 版本 → 审查 → 清单 → 预览」编排，详见 [`project-records/README.md`](project-records/README.md)：
+
+- `01_创作与编排/` — 各版本创作方向（creative-direction）、编排计划（sequence-plan）、节奏复盘（rhythm-review）、素材与文案来源表、v6 美术方向与修复说明
+- `02_版本说明/` — v1–v7 版本 README、导出与再编辑说明、v7 统一版说明、v219 交接说明、全量归档说明、页码对照表、v7 全过程流水（235 KB）
+- `03_审查与整改/` — 全书审查报告、整改记录、随包技能说明
+- `04_清单与索引/` — v3 / v4 生成清单（generation-manifest）、无风险版逐页索引（CSV，含每页 alt 文字）、3D 纸片说明
+- `05_预览图/` — 总览_76页.jpg、总览_39张3D.jpg
+
+### 没有放进仓库的大文件
+
+逐页与 3D 纸片的全分辨率文件、各版本工程包体量在 GB 级，不适合放进 Git，只保留了索引、说明与总览图：
+
+| 本地目录 | 内容 |
+| --- | --- |
+| `雾都重庆_无风险版_逐页_20261129/` | 01_单页_PNG（76 张）／02_跨页_JPG（37 张）／03_透明底_纸片（39 张 + 2 张预览）／索引.csv／总览_76页.jpg，约 707 MB |
+| `雾都重庆_3D纸片_20261129/` | 00_原始截图_品红底（78 件）／01_透明纸片_3D（39 张）／说明.txt／总览_39张3D.jpg，约 1.5 GB（另有同名 zip 395 MB） |
+
+## 版权与边界
+
+- 技能文档：`create-photo-flipbook-ui` 上游为 <https://github.com/HaichaoLihc/create-photo-flipbook-ui>（MIT License，© 2026 Haichao Li，见 `create-photo-flipbook-ui/LICENSE`）；本仓库为本地安装版并附 `LOCAL-ENV.md`。`photo-zine-flipbook` 与 `project-records/` 为本项目本地资料。
+- 《雾都 · 重庆》的照片、书页与成品 HTML 仅作个人作品展示；原素材版权归拍摄者所有，请勿转载或商用。
+- 成品 HTML 可直接双击在浏览器打开（单文件、无外部依赖）；若浏览器拦截本地脚本，可 `python -m http.server` 后访问。
