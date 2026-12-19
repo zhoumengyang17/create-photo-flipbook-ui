@@ -1,0 +1,41 @@
+{
+  "title": "雾灯",
+  "subtitle": "2026.03 重庆—西江—贵阳",
+  "version": "v4.56",
+  "date": "2026-11-20",
+  "spreads": 56,
+  "pages": 112,
+  "pageSize": [
+    1880,
+    1254
+  ],
+  "cutPageSize": [
+    940,
+    1254
+  ],
+  "fonts": {
+    "body": "sanjichuyaoxingkai.ttf",
+    "display": "aamoyunxingshu.ttf"
+  },
+  "newSpreads": {
+    "S05": "https://aka.doubaocdn.com/s/dS6PALZwaH",
+    "S24": "https://aka.doubaocdn.com/s/u2nejtrUfn",
+    "S29": "https://aka.doubaocdn.com/s/UBAnc5QMBb",
+    "S31": "https://aka.doubaocdn.com/s/sIuGLz5Mfo",
+    "S36": "https://aka.doubaocdn.com/s/Bp8CbeHsvo",
+    "S39": "https://aka.doubaocdn.com/s/QxfbdnJbxm",
+    "S44": "https://aka.doubaocdn.com/s/CuYgbYtvqA",
+    "S52": "https://aka.doubaocdn.com/s/Png73LhgII",
+    "S54": "https://aka.doubaocdn.com/s/rbxaebZXES"
+  },
+  "files": {
+    "spreads": "assets_v4_56/spreads/s01_v4.jpg … s56_v4.jpg",
+    "typed": "assets_v4_56/typed/s01_v4.jpg … s56_v4.jpg",
+    "runtime": "book_v4/",
+    "contact": "work_v4_56/contact_v4_56.jpg"
+  },
+  "oldVersions": {
+    "v3": "book_v3/",
+    "v4_48": "assets_v4/"
+  }
+}

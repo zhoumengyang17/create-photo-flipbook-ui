@@ -1,0 +1,800 @@
+{
+  "title": "雾灯",
+  "subtitle": "2026.03 重庆—黔东南—贵阳",
+  "version": "v3",
+  "spread_count": 48,
+  "page_count": 96,
+  "page_size": [
+    940,
+    1254
+  ],
+  "master_size": [
+    1880,
+    1254
+  ],
+  "cover": "assets_v3/spreads/cover_v3.jpg",
+  "wordless": [
+    "s02",
+    "s15",
+    "s27",
+    "s35",
+    "s45"
+  ],
+  "structures": {
+    "A": 12,
+    "B": 8,
+    "C": 13,
+    "D": 8,
+    "E": 7
+  },
+  "intensities": {
+    "H": 20,
+    "M": 19,
+    "Q": 9
+  },
+  "spreads": [
+    {
+      "id": "s01",
+      "text": "三月四日，云在脚下。",
+      "main": "IMG_3838",
+      "small_a": "IMG_3841",
+      "small_b": "IMG_3843",
+      "structure": "A",
+      "intensity": "H",
+      "master": "assets_v3/spreads/s01_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/onHCxTZYcZ",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/hsn0NJ6S7s",
+        "small_a": "https://aka.doubaocdn.com/s/eeU83iFmrk",
+        "small_b": "https://aka.doubaocdn.com/s/sIhjV9sVSx"
+      }
+    },
+    {
+      "id": "s02",
+      "text": "",
+      "main": "IMG_3840",
+      "small_a": "IMG_3842",
+      "small_b": "",
+      "structure": "E",
+      "intensity": "Q",
+      "master": "assets_v3/spreads/s02_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/ZQQUtnWHXG",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/BcrzdxOQDk",
+        "small_a": "https://aka.doubaocdn.com/s/jmCOWg5tCw"
+      }
+    },
+    {
+      "id": "s03",
+      "text": "落地的时候，城市已经亮了。",
+      "main": "IMG_3848",
+      "small_a": "IMG_3844",
+      "small_b": "IMG_3849",
+      "structure": "C",
+      "intensity": "H",
+      "master": "assets_v3/spreads/s03_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/TmiyRMdtFu",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/UnhQroqSsV",
+        "small_a": "https://aka.doubaocdn.com/s/IJzd454VGi",
+        "small_b": "https://aka.doubaocdn.com/s/bTtORvEGTq"
+      }
+    },
+    {
+      "id": "s04",
+      "text": "桥先亮起来。",
+      "main": "IMG_3855",
+      "small_a": "IMG_3850",
+      "small_b": "IMG_3851",
+      "structure": "D",
+      "intensity": "M",
+      "master": "assets_v3/spreads/s04_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/PgZxPDe258",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/Wni0RI0FSm",
+        "small_a": "https://aka.doubaocdn.com/s/qxVYxb2Doi",
+        "small_b": "https://aka.doubaocdn.com/s/LuZkU7jxaB"
+      }
+    },
+    {
+      "id": "s05",
+      "text": "楼比山高。",
+      "main": "IMG_3857",
+      "small_a": "IMG_3856",
+      "small_b": "",
+      "structure": "A",
+      "intensity": "H",
+      "master": "assets_v3/spreads/s05_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/eTdKpS1FVs",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/CsMVmKA0PN",
+        "small_a": "https://aka.doubaocdn.com/s/eLV5F852HQ"
+      }
+    },
+    {
+      "id": "s06",
+      "text": "车灯把城市拉长。",
+      "main": "IMG_3960",
+      "small_a": "IMG_3884",
+      "small_b": "",
+      "structure": "B",
+      "intensity": "M",
+      "master": "assets_v3/spreads/s06_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/woRr76KPiQ",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/U03Befb7Os",
+        "small_a": "https://aka.doubaocdn.com/s/2kkTlfiI8F"
+      }
+    },
+    {
+      "id": "s07",
+      "text": "先把行李放下。",
+      "main": "CAJR7319",
+      "small_a": "CIER5412",
+      "small_b": "IMG_3904",
+      "structure": "E",
+      "intensity": "Q",
+      "master": "assets_v3/spreads/s07_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/jVcFtTAOUM",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/xlG9A2wjfZ",
+        "small_a": "https://aka.doubaocdn.com/s/PlmyK9ZOTc",
+        "small_b": "https://aka.doubaocdn.com/s/whO4ObIrJ6"
+      }
+    },
+    {
+      "id": "s08",
+      "text": "锅一开，夜就短了。",
+      "main": "IMG_3886",
+      "small_a": "IMG_3888",
+      "small_b": "",
+      "structure": "C",
+      "intensity": "H",
+      "master": "assets_v3/spreads/s08_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/JJjJYyw47q",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/0AQkdIqmAc",
+        "small_a": "https://aka.doubaocdn.com/s/9pBoV17Wiq"
+      }
+    },
+    {
+      "id": "s09",
+      "text": "白天的楼，比山还密。",
+      "main": "IMG_3930",
+      "small_a": "IMG_3923",
+      "small_b": "IMG_3911",
+      "structure": "B",
+      "intensity": "M",
+      "master": "assets_v3/spreads/s09_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/7vkFYLbIjw",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/X1KKVkC3mA",
+        "small_a": "https://aka.doubaocdn.com/s/TvFB6a0oKo",
+        "small_b": "https://aka.doubaocdn.com/s/4VHIES6tK3"
+      }
+    },
+    {
+      "id": "s10",
+      "text": "台阶一直往下，城市一直往上。",
+      "main": "IMG_3923",
+      "small_a": "IMG_3931",
+      "small_b": "IMG_3932",
+      "structure": "C",
+      "intensity": "H",
+      "master": "assets_v3/spreads/s10_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/yhY52kq1Ru",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/TvFB6a0oKo",
+        "small_a": "https://aka.doubaocdn.com/s/L6D2NixYkW",
+        "small_b": "https://aka.doubaocdn.com/s/c7dShi7tVq"
+      }
+    },
+    {
+      "id": "s11",
+      "text": "巷子把路折起来。",
+      "main": "IMG_3931",
+      "small_a": "IMG_3935",
+      "small_b": "IMG_3947",
+      "structure": "D",
+      "intensity": "M",
+      "master": "assets_v3/spreads/s11_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/9vi0B1UFC9",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/L6D2NixYkW",
+        "small_a": "https://aka.doubaocdn.com/s/zCkT2ybdxt",
+        "small_b": "https://aka.doubaocdn.com/s/vehrkKSKsB"
+      }
+    },
+    {
+      "id": "s12",
+      "text": "碑立在人群里。",
+      "main": "IMG_3940",
+      "small_a": "IMG_3942",
+      "small_b": "IMG_3944",
+      "structure": "C",
+      "intensity": "H",
+      "master": "assets_v3/spreads/s12_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/LvYWAsAqtV",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/2O5TDYeQXP",
+        "small_a": "https://aka.doubaocdn.com/s/4dVzzqxi1S",
+        "small_b": "https://aka.doubaocdn.com/s/ePATN4zHsK"
+      }
+    },
+    {
+      "id": "s13",
+      "text": "银杏落在教堂门口。",
+      "main": "IMG_E4088",
+      "small_a": "IMG_E4090",
+      "small_b": "IMG_E4091",
+      "structure": "A",
+      "intensity": "H",
+      "master": "assets_v3/spreads/s13_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/bUqpYAg5IZ",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/GYBs4XZGyV",
+        "small_a": "https://aka.doubaocdn.com/s/ipU8nVVU1b",
+        "small_b": "https://aka.doubaocdn.com/s/NxSF2KVgJW"
+      }
+    },
+    {
+      "id": "s14",
+      "text": "光从窗子落下来。",
+      "main": "IMG_4096",
+      "small_a": "IMG_4095",
+      "small_b": "IMG_4097",
+      "structure": "D",
+      "intensity": "M",
+      "master": "assets_v3/spreads/s14_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/EzjRYn9j8I",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/CSMSLwUrHR",
+        "small_a": "https://aka.doubaocdn.com/s/qFhy5MbsJX",
+        "small_b": "https://aka.doubaocdn.com/s/TxUFQgciTE"
+      }
+    },
+    {
+      "id": "s15",
+      "text": "",
+      "main": "IMG_4057",
+      "small_a": "IMG_4058",
+      "small_b": "IMG_4109",
+      "structure": "E",
+      "intensity": "Q",
+      "master": "assets_v3/spreads/s15_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/VZKV2MaI51",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/Z4ZiEaQ2cz",
+        "small_a": "https://aka.doubaocdn.com/s/BWcuzWb1Vv",
+        "small_b": "https://aka.doubaocdn.com/s/1dAFhr9gmB"
+      }
+    },
+    {
+      "id": "s16",
+      "text": "红色从桥底穿过去。",
+      "main": "IMG_4159",
+      "small_a": "IMG_4171",
+      "small_b": "IMG_4155",
+      "structure": "A",
+      "intensity": "H",
+      "master": "assets_v3/spreads/s16_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/qTVGWHxQUQ",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/C9R3BoGVWE",
+        "small_a": "https://aka.doubaocdn.com/s/UBUUM0lG5J",
+        "small_b": "https://aka.doubaocdn.com/s/bKG12nbYEJ"
+      }
+    },
+    {
+      "id": "s17",
+      "text": "灯一盏一盏亮着。",
+      "main": "IMG_3991",
+      "small_a": "IMG_3998",
+      "small_b": "IMG_3999",
+      "structure": "B",
+      "intensity": "M",
+      "master": "assets_v3/spreads/s17_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/CZ8KbiruBk",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/nHsBqe8MOm",
+        "small_a": "https://aka.doubaocdn.com/s/lUIibRT7uS",
+        "small_b": "https://aka.doubaocdn.com/s/XgoZ4Bb0RA"
+      }
+    },
+    {
+      "id": "s18",
+      "text": "吊脚楼把夜挂起来。",
+      "main": "IMG_3999",
+      "small_a": "IMG_4001",
+      "small_b": "IMG_3997",
+      "structure": "C",
+      "intensity": "H",
+      "master": "assets_v3/spreads/s18_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/4g8VucFne6",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/XgoZ4Bb0RA",
+        "small_a": "https://aka.doubaocdn.com/s/7PUMH73aLB",
+        "small_b": "https://aka.doubaocdn.com/s/KF6bUtc805"
+      }
+    },
+    {
+      "id": "s19",
+      "text": "江风很大。她站在光的外面。",
+      "main": "IMG_3967",
+      "small_a": "IMG_3968",
+      "small_b": "IMG_3983",
+      "structure": "A",
+      "intensity": "H",
+      "master": "assets_v3/spreads/s19_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/2Pkp7TB472",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/1yrgGO5uU9",
+        "small_a": "https://aka.doubaocdn.com/s/lzVJUVSHpK",
+        "small_b": "https://aka.doubaocdn.com/s/rfD8hKJANc"
+      }
+    },
+    {
+      "id": "s20",
+      "text": "桥把城市分成两半。",
+      "main": "IMG_3961",
+      "small_a": "IMG_3962",
+      "small_b": "IMG_3970",
+      "structure": "D",
+      "intensity": "M",
+      "master": "assets_v3/spreads/s20_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/nXqk4vGVEk",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/zWtHS9JAb3",
+        "small_a": "https://aka.doubaocdn.com/s/t698yoIRm0",
+        "small_b": "https://aka.doubaocdn.com/s/6FsnWNNUk8"
+      }
+    },
+    {
+      "id": "s21",
+      "text": "灯挂在半空。",
+      "main": "IMG_4206",
+      "small_a": "IMG_4213",
+      "small_b": "IMG_4214",
+      "structure": "A",
+      "intensity": "H",
+      "master": "assets_v3/spreads/s21_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/Ma44WgOdwb",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/XSV66iVikt",
+        "small_a": "https://aka.doubaocdn.com/s/eQF8jjkRDy",
+        "small_b": "https://aka.doubaocdn.com/s/VdklmFlqnL"
+      }
+    },
+    {
+      "id": "s22",
+      "text": "夜里还有一条街在吃。",
+      "main": "IMG_4103",
+      "small_a": "IMG_4104",
+      "small_b": "IMG_4064",
+      "structure": "B",
+      "intensity": "M",
+      "master": "assets_v3/spreads/s22_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/vGSJSLRU57",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/QjPjRpSqF8",
+        "small_a": "https://aka.doubaocdn.com/s/PXAFJT59e5",
+        "small_b": "https://aka.doubaocdn.com/s/lUnjS8P5xW"
+      }
+    },
+    {
+      "id": "s23",
+      "text": "第二天，山把城市收走了。",
+      "main": "IMG_E5010",
+      "small_a": "IMG_5014",
+      "small_b": "IMG_5013",
+      "structure": "C",
+      "intensity": "M",
+      "master": "assets_v3/spreads/s23_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/0VUc4mHwUt",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/X9yU7IMg8B",
+        "small_a": "https://aka.doubaocdn.com/s/xEK1CZoKdF",
+        "small_b": "https://aka.doubaocdn.com/s/Nk4cDXcoMc"
+      }
+    },
+    {
+      "id": "s24",
+      "text": "路开始往上。",
+      "main": "IMG_5013",
+      "small_a": "IMG_5029",
+      "small_b": "IMG_E5010",
+      "structure": "D",
+      "intensity": "M",
+      "master": "assets_v3/spreads/s24_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/B9wqDVylIH",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/Nk4cDXcoMc",
+        "small_a": "https://aka.doubaocdn.com/s/uEvwKlivkL",
+        "small_b": "https://aka.doubaocdn.com/s/X9yU7IMg8B"
+      }
+    },
+    {
+      "id": "s25",
+      "text": "寨子坐在山坡上。",
+      "main": "IMG_5330",
+      "small_a": "IMG_5337",
+      "small_b": "IMG_5338",
+      "structure": "A",
+      "intensity": "H",
+      "master": "assets_v3/spreads/s25_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/Ai6eLikJ5U",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/EUJDcHCKJJ",
+        "small_a": "https://aka.doubaocdn.com/s/8FV8SfkEi4",
+        "small_b": "https://aka.doubaocdn.com/s/50IbGRSFCS"
+      }
+    },
+    {
+      "id": "s26",
+      "text": "雾从树根往上长。",
+      "main": "IMG_5329",
+      "small_a": "IMG_5338",
+      "small_b": "IMG_5339",
+      "structure": "C",
+      "intensity": "H",
+      "master": "assets_v3/spreads/s26_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/t4HV3G7Blt",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/2ACcjSulhO",
+        "small_a": "https://aka.doubaocdn.com/s/50IbGRSFCS",
+        "small_b": "https://aka.doubaocdn.com/s/n0fAw1rUm4"
+      }
+    },
+    {
+      "id": "s27",
+      "text": "",
+      "main": "IMG_5337",
+      "small_a": "IMG_5332",
+      "small_b": "IMG_5339",
+      "structure": "E",
+      "intensity": "Q",
+      "master": "assets_v3/spreads/s27_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/Y0cuW7noLp",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/8FV8SfkEi4",
+        "small_a": "https://aka.doubaocdn.com/s/Ub7u3voowc",
+        "small_b": "https://aka.doubaocdn.com/s/n0fAw1rUm4"
+      }
+    },
+    {
+      "id": "s28",
+      "text": "灯在木头上。",
+      "main": "IMG_5036",
+      "small_a": "IMG_E5031",
+      "small_b": "IMG_5035",
+      "structure": "C",
+      "intensity": "H",
+      "master": "assets_v3/spreads/s28_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/dcNqENCjUR",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/4FnpkuV9Pm",
+        "small_a": "https://aka.doubaocdn.com/s/gnheelOCkj",
+        "small_b": "https://aka.doubaocdn.com/s/LVTuIUj8fD"
+      }
+    },
+    {
+      "id": "s29",
+      "text": "人走进灯里。",
+      "main": "IMG_E5037",
+      "small_a": "IMG_E5038",
+      "small_b": "IMG_5035",
+      "structure": "A",
+      "intensity": "H",
+      "master": "assets_v3/spreads/s29_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/eg2KW4EVtx",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/Nl4JereXsk",
+        "small_a": "https://aka.doubaocdn.com/s/Vp5bFHgOIM",
+        "small_b": "https://aka.doubaocdn.com/s/LVTuIUj8fD"
+      }
+    },
+    {
+      "id": "s30",
+      "text": "酸汤滚着，雨还没停。",
+      "main": "IMG_5342",
+      "small_a": "IMG_5344",
+      "small_b": "",
+      "structure": "B",
+      "intensity": "M",
+      "master": "assets_v3/spreads/s30_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/wFwo4pvVP4",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/QVb3AkqHpI",
+        "small_a": "https://aka.doubaocdn.com/s/HdQaVmfGzZ"
+      }
+    },
+    {
+      "id": "s31",
+      "text": "屋檐把雨滴挂住。",
+      "main": "IMG_4137",
+      "small_a": "IMG_4138",
+      "small_b": "IMG_4146",
+      "structure": "D",
+      "intensity": "M",
+      "master": "assets_v3/spreads/s31_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/FIRI4IUnsU",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/MVbuP6gtJm",
+        "small_a": "https://aka.doubaocdn.com/s/UNqiuQyUYy",
+        "small_b": "https://aka.doubaocdn.com/s/LO3DtcTD6W"
+      }
+    },
+    {
+      "id": "s32",
+      "text": "早上，雾还没走。",
+      "main": "IMG_5332",
+      "small_a": "IMG_5333",
+      "small_b": "IMG_5330",
+      "structure": "C",
+      "intensity": "Q",
+      "master": "assets_v3/spreads/s32_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/iNCISjisIG",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/Ub7u3voowc",
+        "small_a": "https://aka.doubaocdn.com/s/D7goKWFPWQ",
+        "small_b": "https://aka.doubaocdn.com/s/EUJDcHCKJJ"
+      }
+    },
+    {
+      "id": "s33",
+      "text": "瓦是湿的。",
+      "main": "IMG_5338",
+      "small_a": "IMG_5339",
+      "small_b": "IMG_5332",
+      "structure": "A",
+      "intensity": "M",
+      "master": "assets_v3/spreads/s33_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/zMhSpcy0RU",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/50IbGRSFCS",
+        "small_a": "https://aka.doubaocdn.com/s/n0fAw1rUm4",
+        "small_b": "https://aka.doubaocdn.com/s/Ub7u3voowc"
+      }
+    },
+    {
+      "id": "s34",
+      "text": "路从雾里出来。",
+      "main": "IMG_5329",
+      "small_a": "IMG_5014",
+      "small_b": "IMG_5029",
+      "structure": "B",
+      "intensity": "M",
+      "master": "assets_v3/spreads/s34_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/AVOfudUl8s",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/2ACcjSulhO",
+        "small_a": "https://aka.doubaocdn.com/s/xEK1CZoKdF",
+        "small_b": "https://aka.doubaocdn.com/s/uEvwKlivkL"
+      }
+    },
+    {
+      "id": "s35",
+      "text": "",
+      "main": "IMG_5331",
+      "small_a": "IMG_5337",
+      "small_b": "IMG_5330",
+      "structure": "E",
+      "intensity": "Q",
+      "master": "assets_v3/spreads/s35_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/BP3AYQAyKZ",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/TExcRd7mN9",
+        "small_a": "https://aka.doubaocdn.com/s/8FV8SfkEi4",
+        "small_b": "https://aka.doubaocdn.com/s/EUJDcHCKJJ"
+      }
+    },
+    {
+      "id": "s36",
+      "text": "下山的时候，雾散了。",
+      "main": "IMG_E5010",
+      "small_a": "IMG_5014",
+      "small_b": "IMG_5029",
+      "structure": "C",
+      "intensity": "M",
+      "master": "assets_v3/spreads/s36_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/vPU4okHjdZ",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/X9yU7IMg8B",
+        "small_a": "https://aka.doubaocdn.com/s/xEK1CZoKdF",
+        "small_b": "https://aka.doubaocdn.com/s/uEvwKlivkL"
+      }
+    },
+    {
+      "id": "s37",
+      "text": "贵阳到了。",
+      "main": "IMG_5418",
+      "small_a": "IMG_5363",
+      "small_b": "IMG_5419",
+      "structure": "C",
+      "intensity": "H",
+      "master": "assets_v3/spreads/s37_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/vaym9EZONn",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/q3SNWnIn7P",
+        "small_a": "https://aka.doubaocdn.com/s/JZFCU9fhsq",
+        "small_b": "https://aka.doubaocdn.com/s/Vx4Iu0eqDx"
+      }
+    },
+    {
+      "id": "s38",
+      "text": "猴子不怕人。",
+      "main": "IMG_5370",
+      "small_a": "IMG_5366",
+      "small_b": "IMG_5372",
+      "structure": "D",
+      "intensity": "H",
+      "master": "assets_v3/spreads/s38_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/UdIIQP8rZl",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/O4Ig3OaWvz",
+        "small_a": "https://aka.doubaocdn.com/s/4wdW88Io2I",
+        "small_b": "https://aka.doubaocdn.com/s/npwIvbDrEJ"
+      }
+    },
+    {
+      "id": "s39",
+      "text": "红墙让猴子站着。",
+      "main": "IMG_5368",
+      "small_a": "IMG_5369",
+      "small_b": "IMG_5373",
+      "structure": "A",
+      "intensity": "H",
+      "master": "assets_v3/spreads/s39_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/7DLf53svU1",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/BCuqOKL53b",
+        "small_a": "https://aka.doubaocdn.com/s/YetfakX9N0",
+        "small_b": "https://aka.doubaocdn.com/s/lgq3zPDQKE"
+      }
+    },
+    {
+      "id": "s40",
+      "text": "湖面把山收进去。",
+      "main": "IMG_5375",
+      "small_a": "IMG_5390",
+      "small_b": "IMG_5374",
+      "structure": "C",
+      "intensity": "Q",
+      "master": "assets_v3/spreads/s40_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/BR5wZW2Zxj",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/p76PYdNVSc",
+        "small_a": "https://aka.doubaocdn.com/s/3677d4lvqF",
+        "small_b": "https://aka.doubaocdn.com/s/6mTAxXKoe8"
+      }
+    },
+    {
+      "id": "s41",
+      "text": "花先开了。",
+      "main": "IMG_5394",
+      "small_a": "IMG_5392",
+      "small_b": "IMG_5402",
+      "structure": "B",
+      "intensity": "M",
+      "master": "assets_v3/spreads/s41_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/6AzzhsXFUF",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/VVBjgvqlwe",
+        "small_a": "https://aka.doubaocdn.com/s/FWGEVjBP7U",
+        "small_b": "https://aka.doubaocdn.com/s/xaNQk7E3dy"
+      }
+    },
+    {
+      "id": "s42",
+      "text": "夜里的白宫。",
+      "main": "IMG_5399",
+      "small_a": "IMG_5398",
+      "small_b": "IMG_5401",
+      "structure": "C",
+      "intensity": "H",
+      "master": "assets_v3/spreads/s42_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/XdZtVsRGBy",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/2VFnVnpyX8",
+        "small_a": "https://aka.doubaocdn.com/s/yjMWCCYkIX",
+        "small_b": "https://aka.doubaocdn.com/s/fZhLWAqZPJ"
+      }
+    },
+    {
+      "id": "s43",
+      "text": "蓝色屋顶。",
+      "main": "IMG_5397",
+      "small_a": "IMG_5401",
+      "small_b": "IMG_5402",
+      "structure": "D",
+      "intensity": "M",
+      "master": "assets_v3/spreads/s43_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/p4ivotEugT",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/jK5WOig8r2",
+        "small_a": "https://aka.doubaocdn.com/s/fZhLWAqZPJ",
+        "small_b": "https://aka.doubaocdn.com/s/xaNQk7E3dy"
+      }
+    },
+    {
+      "id": "s44",
+      "text": "夜宵还热。",
+      "main": "IMG_5403",
+      "small_a": "IMG_5405",
+      "small_b": "IMG_5401",
+      "structure": "A",
+      "intensity": "M",
+      "master": "assets_v3/spreads/s44_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/jVevlvd9l6",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/AaL0bYrTZg",
+        "small_a": "https://aka.doubaocdn.com/s/YCYuYU7K4E",
+        "small_b": "https://aka.doubaocdn.com/s/fZhLWAqZPJ"
+      }
+    },
+    {
+      "id": "s45",
+      "text": "",
+      "main": "IMG_5419",
+      "small_a": "IMG_5420",
+      "small_b": "IMG_5421",
+      "structure": "E",
+      "intensity": "Q",
+      "master": "assets_v3/spreads/s45_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/fUd6XVB40I",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/Vx4Iu0eqDx",
+        "small_a": "https://aka.doubaocdn.com/s/lcKiwOt3uy",
+        "small_b": "https://aka.doubaocdn.com/s/R1GJi7LL4e"
+      }
+    },
+    {
+      "id": "s46",
+      "text": "机场的灯排成一条线。",
+      "main": "IMG_5431",
+      "small_a": "IMG_5434",
+      "small_b": "IMG_5441",
+      "structure": "B",
+      "intensity": "M",
+      "master": "assets_v3/spreads/s46_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/lHDJ6xRTnD",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/RT3XT1DbfT",
+        "small_a": "https://aka.doubaocdn.com/s/S2byBBoUTv",
+        "small_b": "https://aka.doubaocdn.com/s/LqTz3kTTJi"
+      }
+    },
+    {
+      "id": "s47",
+      "text": "回来时，城市只剩灯。",
+      "main": "IMG_5434",
+      "small_a": "IMG_5441",
+      "small_b": "IMG_5431",
+      "structure": "A",
+      "intensity": "H",
+      "master": "assets_v3/spreads/s47_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/UvnQdzJXr1",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/S2byBBoUTv",
+        "small_a": "https://aka.doubaocdn.com/s/LqTz3kTTJi",
+        "small_b": "https://aka.doubaocdn.com/s/RT3XT1DbfT"
+      }
+    },
+    {
+      "id": "s48",
+      "text": "云又把城市收走了。",
+      "main": "IMG_3840",
+      "small_a": "IMG_3838",
+      "small_b": "IMG_3841",
+      "structure": "E",
+      "intensity": "Q",
+      "master": "assets_v3/spreads/s48_v3.jpg",
+      "url": "https://aka.doubaocdn.com/s/G1MUDgCOId",
+      "source_urls": {
+        "main": "https://aka.doubaocdn.com/s/BcrzdxOQDk",
+        "small_a": "https://aka.doubaocdn.com/s/hsn0NJ6S7s",
+        "small_b": "https://aka.doubaocdn.com/s/eeU83iFmrk"
+      }
+    }
+  ]
+}
