@@ -4,6 +4,10 @@
 
 **在线试读（GitHub Pages）**：<https://zhoumengyang17.github.io/create-photo-flipbook-ui/>
 
+[![《雾都 · 重庆》76 页总览](project-records/05_预览图/总览_76页.jpg)](project-records/05_预览图/总览_76页.jpg)
+
+> 上图为全书 76 个单页的缩略总览；点击可查看大图。另有 [3D 纸片效果总览](project-records/05_预览图/总览_39张3D.jpg)。
+
 | 目录 | 内容 |
 | --- | --- |
 | [`create-photo-flipbook-ui/`](create-photo-flipbook-ui/SKILL.md) | 主技能：探索创意方向 → 规划整书节奏 → 用 ImageGen 逐跨页生成 → 装配成本地 3D 硬壳翻页书 |
@@ -47,6 +51,8 @@ create-photo-flipbook-ui/
 
 ### 项目记录导览
 
+![《雾都 · 重庆》3D 纸片效果总览](project-records/05_预览图/总览_39张3D.jpg)
+
 `project-records/` 按「设计 → 版本 → 审查 → 清单 → 预览」编排，详见 [`project-records/README.md`](project-records/README.md)：
 
 - `01_创作与编排/` — 各版本创作方向（creative-direction）、编排计划（sequence-plan）、节奏复盘（rhythm-review）、素材与文案来源表、v6 美术方向与修复说明
@@ -55,17 +61,24 @@ create-photo-flipbook-ui/
 - `04_清单与索引/` — v3 / v4 生成清单（generation-manifest）、无风险版逐页索引（CSV，含每页 alt 文字）、3D 纸片说明
 - `05_预览图/` — 总览_76页.jpg、总览_39张3D.jpg
 
-### 没有放进仓库的大文件
+### 大文件
 
-逐页与 3D 纸片的全分辨率文件、各版本工程包体量在 GB 级，不适合放进 Git，只保留了索引、说明与总览图：
+逐页与 3D 纸片的全分辨率文件、各版本工程包体量较大，不放进 Git；其中**逐页高清包与 3D 纸片包已打包发布在 [GitHub Release](https://github.com/zhoumengyang17/create-photo-flipbook-ui/releases/latest)**，其余工程包仅保留本机目录与索引：
 
 | 本地目录 | 内容 |
 | --- | --- |
-| `雾都重庆_无风险版_逐页_20261129/` | 01_单页_PNG（76 张）／02_跨页_JPG（37 张）／03_透明底_纸片（39 张 + 2 张预览）／索引.csv／总览_76页.jpg，约 707 MB |
-| `雾都重庆_3D纸片_20261129/` | 00_原始截图_品红底（78 件）／01_透明纸片_3D（39 张）／说明.txt／总览_39张3D.jpg，约 1.5 GB（另有同名 zip 395 MB） |
+| `雾都重庆_无风险版_逐页_20261129/` | 01_单页_PNG（76 张）／02_跨页_JPG（37 张）／03_透明底_纸片（39 张 + 2 张预览）／索引.csv／总览_76页.jpg，约 705 MB（Release 提供整包 zip） |
+| `雾都重庆_3D纸片_20261129/` | 00_原始截图_品红底（78 件，约 1.1 GB，仅本机）／01_透明纸片_3D（39 张）／说明.txt／总览_39张3D.jpg；透明纸片部分以同名 zip（约 377 MB）发布于 Release |
+
+## 分享与下载
+
+- **在线翻页**：<https://zhoumengyang17.github.io/create-photo-flipbook-ui/>（GitHub Pages，首次加载约 54 MB，建议 Wi-Fi 下打开）
+- **Release 打包下载**：[最新版本发布页](https://github.com/zhoumengyang17/create-photo-flipbook-ui/releases/latest)提供成品 HTML（中文文件名）、3D 纸片包（约 377 MB）、逐页高清包（约 741 MB）
+- **离线单文件**：[`docs/index.html`](docs/index.html)（约 54 MB，无外部依赖；在 GitHub 文件页右上角点 **Download raw file** 下载，双击即可在浏览器阅读）
+- **预览长图**：[76 页总览](project-records/05_预览图/总览_76页.jpg) ・ [3D 纸片总览](project-records/05_预览图/总览_39张3D.jpg)
 
 ## 版权与边界
 
-- 技能文档：`create-photo-flipbook-ui` 上游为 <https://github.com/HaichaoLihc/create-photo-flipbook-ui>（MIT License，© 2026 Haichao Li，见 `create-photo-flipbook-ui/LICENSE`）；本仓库为本地安装版并附 `LOCAL-ENV.md`。`photo-zine-flipbook` 与 `project-records/` 为本项目本地资料。
-- 《雾都 · 重庆》的照片、书页与成品 HTML 仅作个人作品展示；原素材版权归拍摄者所有，请勿转载或商用。
+- **代码**：根目录 [`LICENSE`](LICENSE)（MIT）适用于 `photo-zine-flipbook/` 等原创代码与配置；`create-photo-flipbook-ui/` 上游为 <https://github.com/HaichaoLihc/create-photo-flipbook-ui>（MIT License，© 2026 Haichao Li，见其目录内 LICENSE），并附本机补充说明 `LOCAL-ENV.md`；three.js、Oswald 字体等第三方组件沿用各自许可。
+- **摄影作品、成品 HTML 与 `project-records/` 全部记录**：不适用 MIT，保留所有权利，仅作个人作品展示，未经授权请勿转载、商用或二次发布；详见 [`NOTICE.md`](NOTICE.md)。原素材（含人物肖像）版权归拍摄者所有，人物页含换脸合成处理；如涉权益问题可通过 Issues 联系移除。
 - 成品 HTML 可直接双击在浏览器打开（单文件、无外部依赖）；若浏览器拦截本地脚本，可 `python -m http.server` 后访问。
