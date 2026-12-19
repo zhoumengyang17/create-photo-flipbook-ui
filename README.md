@@ -2,6 +2,8 @@
 
 编辑型摄影书（photo zine / photobook）创作技能包，以及一个用它做出来的真实项目——《雾都 · 重庆》项目记录。
 
+**在线试读（GitHub Pages）**：<https://zhoumengyang17.github.io/create-photo-flipbook-ui/>
+
 | 目录 | 内容 |
 | --- | --- |
 | [`create-photo-flipbook-ui/`](create-photo-flipbook-ui/SKILL.md) | 主技能：探索创意方向 → 规划整书节奏 → 用 ImageGen 逐跨页生成 → 装配成本地 3D 硬壳翻页书 |
