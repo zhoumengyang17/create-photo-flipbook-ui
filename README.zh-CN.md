@@ -31,7 +31,18 @@ create-photo-flipbook-ui/
 └── assets/3d-book/          3D 硬壳翻页书运行时（three.js + 纸张纹理 + 字体 + book-data.js）
 ```
 
-安装：把整个 `create-photo-flipbook-ui/`（以及可选的 `photo-zine-flipbook/`）放进任意支持 Skill 的 AI 客户端技能目录，如 `~/.agents/skills/`、`~/.claude/skills/` 或豆包的用户技能目录。入口文件是各自目录下的 `SKILL.md`。
+## 技能：photo-zine-flipbook
+
+与主技能配套的工程规程技能，同样从《雾都 · 重庆》的实操中固化而来：母版 1880×1254 / 切页 940×1254、改页换名升版（`book-data.js?v=`）、历史版本不覆盖、本地 HTTP 起服务与 WebGL 截图验收、三包交付。重庆那本是两个技能一起用的——`create-photo-flipbook-ui` 负责创意方向、跨页生成与 3D 运行时，`photo-zine-flipbook` 负责日常生产规程。
+
+```
+photo-zine-flipbook/
+├── SKILL.md                 技能入口
+├── references/              layout-and-type、replica-cover、webgl-book
+└── scripts/                 render_spreads.py、retouch_paper.py、verify_book.py、serve_book.ps1
+```
+
+安装：把 `create-photo-flipbook-ui/` 与 `photo-zine-flipbook/` 两个目录一起放进任意支持 Skill 的 AI 客户端技能目录，如 `~/.agents/skills/`、`~/.claude/skills/` 或豆包的用户技能目录。入口文件是各自目录下的 `SKILL.md`；两个技能在重庆那本书里是配套使用的，建议一起安装。
 
 依赖：Python 3 + Pillow；预览请走本地 HTTP 服务（`python -m http.server`），不要用 `file://` 直接打开 `assets/3d-book/index.html`（Three.js 纹理会被 CORS 拦截）。`photo_library.py` 的语义检索需要外部 photo-search 引擎，未安装时可退回「浏览文件夹 + make_contact_sheet.py 出联络表」。
 

@@ -31,6 +31,17 @@ create-photo-flipbook-ui/
 └── assets/3d-book/          3D hardcover flipbook runtime (three.js + paper textures + fonts + book-data.js)
 ```
 
+## Skill: photo-zine-flipbook
+
+The production companion skill, distilled from the same Chongqing book: master 1880×1254 / single page 940×1254, page-level revisions by rename-and-bump (`book-data.js?v=`), old versions never overwritten, local HTTP serve and WebGL screenshot acceptance, and the three-pack delivery layout. The Chongqing book was made with both skills together — `create-photo-flipbook-ui` for art direction, spread generation and the 3D runtime, `photo-zine-flipbook` for the day-to-day production rules.
+
+```
+photo-zine-flipbook/
+├── SKILL.md                 skill entry point
+├── references/              layout-and-type, replica-cover, webgl-book
+└── scripts/                 render_spreads.py, retouch_paper.py, verify_book.py, serve_book.ps1
+```
+
 ## Install
 
 ### Claude Code (plugin marketplace, recommended)
@@ -42,7 +53,7 @@ create-photo-flipbook-ui/
 
 ### Manual install (any Agent Skills–compatible client)
 
-Copy the whole `create-photo-flipbook-ui/` (and optionally `photo-zine-flipbook/`) into the skills directory of any AI client that supports Skills, e.g. `~/.agents/skills/`, `~/.claude/skills/` or Doubao's user skill directory. The entry point is each directory's `SKILL.md`. Keep the folder name identical to the `name` field in `SKILL.md`.
+Copy both `create-photo-flipbook-ui/` and `photo-zine-flipbook/` into the skills directory of any AI client that supports Skills, e.g. `~/.agents/skills/`, `~/.claude/skills/` or Doubao's user skill directory. The entry point is each directory's `SKILL.md`. Keep the folder name identical to the `name` field in `SKILL.md`. The two skills were used together on the Chongqing book (see below) — install both.
 
 ### Requirements
 
