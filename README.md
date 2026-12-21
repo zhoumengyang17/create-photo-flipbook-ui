@@ -2,6 +2,11 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
+[![CI](https://github.com/zhoumengyang17/create-photo-flipbook-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/zhoumengyang17/create-photo-flipbook-ui/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/badge/version-1.0.0.1-blue.svg)](CHANGELOG.md)
+[![Release](https://img.shields.io/github/v/release/zhoumengyang17/create-photo-flipbook-ui?label=release)](https://github.com/zhoumengyang17/create-photo-flipbook-ui/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 An editorial photobook (photo zine / photobook) creation skill, plus a real project built with it — the project records of *Mist City · Chongqing* (《雾都 · 重庆》).
 
 **Read online (GitHub Pages)**: <https://zhoumengyang17.github.io/create-photo-flipbook-ui/>
@@ -16,6 +21,9 @@ An editorial photobook (photo zine / photobook) creation skill, plus a real proj
 | [`photo-zine-flipbook/`](photo-zine-flipbook/SKILL.md) | Sibling skill: master / page export naming, page-level revisions and versioning, five-client sync, local-serve acceptance checks and other photobook production conventions |
 | [`project-records/`](project-records/README.md) | *Mist City · Chongqing* project records (v1 → v7 → v82 → v218/v219 → v227 risk-free edition → page exports / 3D paper pages): creative direction, sequence plans, release notes, reviews and remediation, manifests and indexes, overview images |
 | [`docs/index.html`](docs/index.html) | Final artifact: the risk-free 2× ultra-HD single-file 3D flipbook (37 spreads / 74 pages, ~54 MB, opens offline; also serves as the GitHub Pages online preview) |
+| [`tests/`](tests/test_repo.py) | Synthetic, cross-platform test suite (scripts, error paths, lock contention, repository hygiene, JavaScript/PowerShell checks) |
+| [`examples/`](examples/README.md) | Portable usage commands and a sample `book-data.js`; no project photographs |
+| [`.github/`](.github/workflows/ci.yml) | CI workflow, issue forms and pull request template |
 
 ## Skill: create-photo-flipbook-ui
 
@@ -24,7 +32,7 @@ Turn a set of photographs into a book: first read the photos and find a creative
 ```
 create-photo-flipbook-ui/
 ├── SKILL.md                 skill entry point
-├── LOCAL-ENV.md             local runtime notes (Python, local HTTP preview, headless screenshot self-check)
+├── LOCAL-ENV.md             runtime notes (portable Python setup, local HTTP preview, headless screenshot self-check)
 ├── agents/openai.yaml
 ├── references/              creative direction, default style, book rhythm, spread generation, book editing, photo library
 ├── scripts/                 make_contact_sheet.py / photo_library.py
@@ -57,7 +65,17 @@ Copy both `create-photo-flipbook-ui/` and `photo-zine-flipbook/` into the skills
 
 ### Requirements
 
-Python 3.10+ with Pillow and numpy (`python -m pip install -r requirements.txt`; opencv-python optional). For preview, serve over local HTTP (`python -m http.server`) rather than opening `assets/3d-book/index.html` via `file://` (Three.js textures are blocked by CORS). The semantic search in `photo_library.py` needs an external photo-search engine; without it, fall back to "browse folders + generate contact sheets with `make_contact_sheet.py`".
+Python 3.10+ with Pillow and numpy (`python -m pip install -r requirements.txt`; opencv-python optional). For preview, serve over local HTTP (`python -m http.server --bind 127.0.0.1`) rather than opening `assets/3d-book/index.html` via `file://` (Three.js textures are blocked by CORS); on Windows, `photo-zine-flipbook/scripts/serve_book.ps1 -Root <book dir> -Port 4185` also works. The semantic search in `photo_library.py` needs an external photo-search engine; without it, fall back to "browse folders + generate contact sheets with `make_contact_sheet.py`".
+
+All scripts are cross-platform: `photo_library.py` uses `fcntl` on POSIX and `msvcrt` on Windows (falling back from symlinks to copies when needed), `render_spreads.py` accepts `PHOTOBOOK_FONT_DIR` and per-font `PHOTOBOOK_FONT_*` overrides and falls back to Pillow's default font when a font file is missing, and `verify_book.py` parses the JavaScript object literal in `book-data.js` without requiring Node.js. No personal paths or machine-specific interpreter locations are baked into the repository. See [`LOCAL-ENV.md`](create-photo-flipbook-ui/LOCAL-ENV.md) for details.
+
+### Testing
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The suite runs on Ubuntu and Windows with Python 3.10 and 3.12 via [GitHub Actions](.github/workflows/ci.yml). See [`examples/README.md`](examples/README.md) for standalone commands for each script.
 
 > Provenance: this skill comes from upstream <https://github.com/HaichaoLihc/create-photo-flipbook-ui> (`skills/create-photo-flipbook-ui`). This repository is the locally installed edition with additional notes in `LOCAL-ENV.md`.
 
@@ -99,12 +117,16 @@ Full-resolution page exports, 3D paper pages and per-version project archives ar
 ## Download & share
 
 - **Online flipbook**: <https://zhoumengyang17.github.io/create-photo-flipbook-ui/> (GitHub Pages; ~54 MB on first load, Wi-Fi recommended)
-- **Release downloads** ([v2026-11-29 release page](https://github.com/zhoumengyang17/create-photo-flipbook-ui/releases/tag/v2026-11-29), with SHA-256 checksums). Asset filenames are ASCII for command-line and cross-platform compatibility; the original Chinese names are kept in the asset labels:
+- **Release downloads** ([v2026-11-29.1 release page](https://github.com/zhoumengyang17/create-photo-flipbook-ui/releases/tag/v2026-11-29.1), with SHA-256 checksums). Asset filenames are ASCII for command-line and cross-platform compatibility; the original Chinese names are kept in the asset labels:
   - [`wudu-chongqing-photobook-2x-20261129.html`](https://github.com/zhoumengyang17/create-photo-flipbook-ui/releases/latest/download/wudu-chongqing-photobook-2x-20261129.html) — single-file flipbook (~54 MiB, 2× ultra-HD, no external dependencies)
   - [`wudu-chongqing-3d-paper-pages-20261129.zip`](https://github.com/zhoumengyang17/create-photo-flipbook-ui/releases/latest/download/wudu-chongqing-3d-paper-pages-20261129.zip) — 3D transparent paper-pages pack (~377 MiB, 39 PNG + cover/back cover)
   - [`wudu-chongqing-pages-hd-20261129.zip`](https://github.com/zhoumengyang17/create-photo-flipbook-ui/releases/latest/download/wudu-chongqing-pages-hd-20261129.zip) — high-resolution page-export pack (~707 MiB, single pages / spreads / paper pages / index)
 - **Offline single file**: [`docs/index.html`](docs/index.html) (~54 MB, no external dependencies; click **Download raw file** at the top right of the GitHub file page, then double-click to read in any browser)
 - **Preview images**: [76-page overview](project-records/05_预览图/总览_76页.jpg) · [3D paper-pages overview](project-records/05_预览图/总览_39张3D.jpg)
+
+## Contributing & community
+
+Issues and pull requests are welcome. Please read [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) and [`SECURITY.md`](SECURITY.md), and use the issue forms in [`.github/ISSUE_TEMPLATE`](.github/ISSUE_TEMPLATE). `project-records/` is kept as a historical archive and `docs/index.html` is the finished artwork — do not overwrite either. Changes since the first release are listed in [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Copyright & boundaries
 

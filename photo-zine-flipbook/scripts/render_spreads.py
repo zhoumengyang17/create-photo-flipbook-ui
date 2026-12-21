@@ -22,23 +22,31 @@ AMBER = (198, 124, 61)
 WHITE = (244, 239, 229)
 MUTED = (150, 140, 124)
 
-FONT_SERIF = r"C:\Windows\Fonts\NotoSerifSC-VF.ttf"
-FONT_SANS = r"C:\Windows\Fonts\NotoSansSC-VF.ttf"
-FONT_DISPLAY = r"C:\Windows\Fonts\sanjiheisongtijicu.ttf"
-FONT_HAND = r"C:\Windows\Fonts\hanyihuangkexingshufan.ttf"
-FONT_MONO = r"C:\Windows\Fonts\consola.ttf"
+FONT_DIR = os.environ.get("PHOTOBOOK_FONT_DIR", r"C:\Windows\Fonts" if os.name == "nt" else "")
+FONT_SERIF = os.environ.get("PHOTOBOOK_FONT_SERIF", os.path.join(FONT_DIR, "NotoSerifSC-VF.ttf"))
+FONT_SANS = os.environ.get("PHOTOBOOK_FONT_SANS", os.path.join(FONT_DIR, "NotoSansSC-VF.ttf"))
+FONT_DISPLAY = os.environ.get("PHOTOBOOK_FONT_DISPLAY", os.path.join(FONT_DIR, "sanjiheisongtijicu.ttf"))
+FONT_HAND = os.environ.get("PHOTOBOOK_FONT_HAND", os.path.join(FONT_DIR, "hanyihuangkexingshufan.ttf"))
+FONT_MONO = os.environ.get("PHOTOBOOK_FONT_MONO", os.path.join(FONT_DIR, "consola.ttf"))
 
 _cache = {}
 
 
 def F(path, size):
-    """Font paths are strings; to get a sized font you must call F(FONT_X, size), never FONT_X(size)."""
+    """Font paths are strings; to get a sized font you must call F(FONT_X, size), never FONT_X(size).
+
+    Missing fonts fall back to Pillow's default font so the renderer stays portable
+    across Windows, macOS and Linux, and overrides are available through PHOTOBOOK_FONT_*.
+    """
     key = (path, size)
     if key not in _cache:
         try:
             _cache[key] = ImageFont.truetype(path, size)
         except OSError:
-            _cache[key] = ImageFont.load_default(size)
+            try:
+                _cache[key] = ImageFont.load_default(size=size)
+            except TypeError:  # Pillow 10.0
+                _cache[key] = ImageFont.load_default()
     return _cache[key]
 
 
@@ -48,7 +56,7 @@ def fit(im, box, center=(0.5, 0.5), zoom=1.0):
     sw, sh = im.size
     s = max(w / sw, h / sh) * zoom
     nw, nh = max(1, int(sw * s + 0.5)), max(1, int(sh * s + 0.5))
-    im = im.resize((nw, nh), Image.LANCZOS)
+    im = im.resize((nw, nh), Image.Resampling.LANCZOS)
     x0 = int((nw - w) * center[0])
     y0 = int((nh - h) * center[1])
     return im.crop((x0, y0, x0 + w, y0 + h))
@@ -98,8 +106,9 @@ class Book:
     def img_at(self, i, box, center=(0.5, 0.45), keyline=False):
         if i < len(self.imgs):
             im = self.imgs[i]
-            if isinstance(im, str):
-                im = Image.open(im).convert("RGB")
+            if isinstance(im, (str, os.PathLike)):
+                with Image.open(im) as source:
+                    im = source.convert("RGB")
             self.photo(im, box, center, keyline)
 
     def pnum(self, light=False):
@@ -172,7 +181,9 @@ class Book:
         d.text((60, 940), self.it.get("hand", ""), font=F(FONT_HAND, 54), fill=AMBER)
         bg = self.it.get("bg")
         if bg:
-            self.cv.paste(fit(Image.open(bg).convert("RGB"), (MID, 0, W, H), (0.5, 0.5)), (MID, 0))
+            with Image.open(bg) as source:
+                bg_image = source.convert("RGB")
+            self.cv.paste(fit(bg_image, (MID, 0, W, H), (0.5, 0.5)), (MID, 0))
         else:
             self.img_at(0, (MID, 0, W, H), center=(0.5, 0.44))
         d.line((939, 0, 939, H), fill=(35, 32, 28), width=2)
@@ -207,7 +218,10 @@ def _demo(out):
                 opts=dict(), layout="cinema", imgs=imgs)
     b = Book(item, 0)
     b.lay_cinema()
-    b.cv.save(out, quality=93)
+    out_dir = os.path.dirname(os.path.abspath(out))
+    os.makedirs(out_dir, exist_ok=True)
+    save_kwargs = {"quality": 93} if os.path.splitext(out)[1].lower() in {".jpg", ".jpeg"} else {}
+    b.cv.save(out, **save_kwargs)
     print("demo saved", out, b.cv.size)
 
 

@@ -21,6 +21,14 @@ CELL_BACKGROUND = "#d8d3c8"
 TEXT_COLOR = "#24231f"
 
 
+def _default_font(size: int) -> ImageFont.ImageFont:
+    """Pillow >= 10.1 accepts a size; older 10.x falls back to the bitmap default font."""
+    try:
+        return ImageFont.load_default(size=size)
+    except TypeError:
+        return ImageFont.load_default()
+
+
 def _grid_shape(image_count: int) -> tuple[int, int]:
     columns = max(1, math.ceil(math.sqrt(image_count * 4 / 3)))
     rows = math.ceil(image_count / columns)
@@ -62,7 +70,7 @@ def make_contact_sheet(
     sheet_height = MARGIN * 2 + rows * cell_height + (rows - 1) * GAP
     sheet = Image.new("RGB", (sheet_width, sheet_height), BACKGROUND)
     draw = ImageDraw.Draw(sheet)
-    font = ImageFont.load_default(size=16)
+    font = _default_font(16)
 
     for index, path in enumerate(files):
         column = index % columns
@@ -96,8 +104,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("images", nargs="+", help="Image files in the desired contact-sheet order")
     parser.add_argument("--output", "-o", required=True, help="Output .jpg or .png file")
+    parser.add_argument("--columns", type=int, default=None, help="Number of grid columns (1-10; default auto)")
     args = parser.parse_args()
-    make_contact_sheet(args.images, args.output)
+    try:
+        make_contact_sheet(args.images, args.output, columns=args.columns)
+    except (ValueError, OSError) as error:
+        parser.error(str(error))
 
 
 if __name__ == "__main__":

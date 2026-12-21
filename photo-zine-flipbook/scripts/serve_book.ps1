@@ -1,6 +1,7 @@
-param(
+﻿param(
+  [Parameter(Mandatory = $true)]
+  [string]$Root,
   [int]$Port = 4185,
-  [string]$Root = "book_v7",
   [switch]$NoOpen
 )
 
@@ -11,7 +12,8 @@ if (-not (Test-Path -LiteralPath (Join-Path $root "index.html"))) {
   Write-Host "Cannot find $root\index.html - make sure -Root points to the book directory (containing index.html)"
   exit 1
 }
-$rootFull = [IO.Path]::GetFullPath($root)
+$rootFull = [IO.Path]::GetFullPath($root).TrimEnd([char[]]@('\', '/'))
+$rootPrefix = $rootFull + [IO.Path]::DirectorySeparatorChar
 
 $listener = New-Object System.Net.HttpListener
 $listener.Prefixes.Add("http://127.0.0.1:$Port/")
@@ -57,7 +59,8 @@ while ($listener.IsListening) {
     if ($rel -eq "/" -or $rel -eq "") { $rel = "/index.html" }
     $rel = $rel.TrimStart("/") -replace "/", "\"
     $full = [IO.Path]::GetFullPath((Join-Path $root $rel))
-    if (-not $full.StartsWith($rootFull, [StringComparison]::OrdinalIgnoreCase) -or -not (Test-Path -LiteralPath $full -PathType Leaf)) {
+    # Compare against the directory prefix, not a bare string prefix: C:\book2\ must not pass for C:\book.
+    if (-not $full.StartsWith($rootPrefix, [StringComparison]::OrdinalIgnoreCase) -or -not (Test-Path -LiteralPath $full -PathType Leaf)) {
       $res.StatusCode = 404
       $body = [Text.Encoding]::UTF8.GetBytes("Not found")
       $res.ContentType = "text/plain; charset=utf-8"

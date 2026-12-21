@@ -2,6 +2,11 @@
 
 [English](README.md) | 简体中文
 
+[![CI](https://github.com/zhoumengyang17/create-photo-flipbook-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/zhoumengyang17/create-photo-flipbook-ui/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/badge/version-1.0.0.1-blue.svg)](CHANGELOG.md)
+[![Release](https://img.shields.io/github/v/release/zhoumengyang17/create-photo-flipbook-ui?label=release)](https://github.com/zhoumengyang17/create-photo-flipbook-ui/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 编辑型摄影书（photo zine / photobook）创作技能包，以及一个用它做出来的真实项目——《雾都 · 重庆》项目记录。
 
 **在线试读（GitHub Pages）**：<https://zhoumengyang17.github.io/create-photo-flipbook-ui/>
@@ -16,6 +21,9 @@
 | [`photo-zine-flipbook/`](photo-zine-flipbook/SKILL.md) | 姊妹技能：母版 / 切页命名、改页升版、五端同步、起服务验收等摄影书工程规程 |
 | [`project-records/`](project-records/README.md) | 《雾都 · 重庆》项目记录（v1 → v7 → v82 → v218/v219 → v227 无风险版 → 逐页 / 3D 纸片）：创作方向、编排计划、版本说明、审查与整改、清单索引、总览图 |
 | [`docs/index.html`](docs/index.html) | 成品：《雾都 · 重庆》无风险版 2× 超清单文件 3D 翻页书（37 跨页 / 74 页，约 54 MB，单文件离线可开；也用作 GitHub Pages 在线试读页） |
+| [`tests/`](tests/test_repo.py) | 合成数据的跨平台测试套件（脚本行为、错误路径、锁竞争、仓库卫生、JavaScript / PowerShell 检查） |
+| [`examples/`](examples/README.md) | 可直接复制的用法示例与示例 `book-data.js`，不含项目照片 |
+| [`.github/`](.github/workflows/ci.yml) | CI 工作流、Issue 表单与 Pull Request 模板 |
 
 ## 技能：create-photo-flipbook-ui
 
@@ -24,7 +32,7 @@
 ```
 create-photo-flipbook-ui/
 ├── SKILL.md                 技能入口
-├── LOCAL-ENV.md             本机运行环境说明（Python、本地 HTTP 预览、无头截图自检）
+├── LOCAL-ENV.md             运行环境说明（通用 Python 配置、本地 HTTP 预览、无头截图自检）
 ├── agents/openai.yaml
 ├── references/              创作方向、默认风格、整书节奏、跨页生成、书稿编辑、图片库
 ├── scripts/                 make_contact_sheet.py / photo_library.py
@@ -44,7 +52,17 @@ photo-zine-flipbook/
 
 安装：把 `create-photo-flipbook-ui/` 与 `photo-zine-flipbook/` 两个目录一起放进任意支持 Skill 的 AI 客户端技能目录，如 `~/.agents/skills/`、`~/.claude/skills/` 或豆包的用户技能目录。入口文件是各自目录下的 `SKILL.md`；两个技能在重庆那本书里是配套使用的，建议一起安装。
 
-依赖：Python 3 + Pillow；预览请走本地 HTTP 服务（`python -m http.server`），不要用 `file://` 直接打开 `assets/3d-book/index.html`（Three.js 纹理会被 CORS 拦截）。`photo_library.py` 的语义检索需要外部 photo-search 引擎，未安装时可退回「浏览文件夹 + make_contact_sheet.py 出联络表」。
+依赖：Python 3.10+、Pillow 与 numpy（`python -m pip install -r requirements.txt`；opencv-python 可选）。预览请走本地 HTTP 服务（`python -m http.server --bind 127.0.0.1`），不要用 `file://` 直接打开 `assets/3d-book/index.html`（Three.js 纹理会被 CORS 拦截）；Windows 下也可用 `photo-zine-flipbook/scripts/serve_book.ps1 -Root <书目录> -Port 4185`。`photo_library.py` 的语义检索需要外部 photo-search 引擎，未安装时可退回「浏览文件夹 + make_contact_sheet.py 出联络表」。
+
+脚本均跨平台：`photo_library.py` 在 POSIX 用 `fcntl`、Windows 用 `msvcrt` 文件锁（符号链接不可用时自动退回复制）；`render_spreads.py` 支持 `PHOTOBOOK_FONT_DIR` 与各字体的 `PHOTOBOOK_FONT_*` 覆盖，字体缺失时回退到 Pillow 默认字体；`verify_book.py` 直接解析 `book-data.js` 的 JavaScript 对象字面量，无需 Node.js。仓库不包含个人路径或本机专用解释器位置，详见 [`LOCAL-ENV.md`](create-photo-flipbook-ui/LOCAL-ENV.md)。
+
+### 测试
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+测试套件通过 [GitHub Actions](.github/workflows/ci.yml) 在 Ubuntu / Windows 的 Python 3.10 与 3.12 上运行。各脚本的独立命令示例见 [`examples/README.md`](examples/README.md)。
 
 > 来源说明：本技能上游为 <https://github.com/HaichaoLihc/create-photo-flipbook-ui>（`skills/create-photo-flipbook-ui`），本仓库为本地安装版并附 `LOCAL-ENV.md` 补充说明。
 
@@ -86,12 +104,16 @@ photo-zine-flipbook/
 ## 分享与下载
 
 - **在线翻页**：<https://zhoumengyang17.github.io/create-photo-flipbook-ui/>（GitHub Pages，首次加载约 54 MB，建议 Wi-Fi 下打开）
-- **Release 打包下载**（[v2026-11-29 发布页](https://github.com/zhoumengyang17/create-photo-flipbook-ui/releases/tag/v2026-11-29)，附 SHA-256 校验）。为兼容命令行与各系统解压，附件为 ASCII 文件名，中文原名见 Release 资产标签：
+- **Release 打包下载**（[v2026-11-29.1 发布页](https://github.com/zhoumengyang17/create-photo-flipbook-ui/releases/tag/v2026-11-29.1)，附 SHA-256 校验）。为兼容命令行与各系统解压，附件为 ASCII 文件名，中文原名见 Release 资产标签：
   - [`wudu-chongqing-photobook-2x-20261129.html`](https://github.com/zhoumengyang17/create-photo-flipbook-ui/releases/latest/download/wudu-chongqing-photobook-2x-20261129.html) — 成品翻页书单文件（约 54 MiB，超清 2×，无外部依赖）
   - [`wudu-chongqing-3d-paper-pages-20261129.zip`](https://github.com/zhoumengyang17/create-photo-flipbook-ui/releases/latest/download/wudu-chongqing-3d-paper-pages-20261129.zip) — 3D 透明纸片包（约 377 MiB，39 张 PNG + 封面封底）
   - [`wudu-chongqing-pages-hd-20261129.zip`](https://github.com/zhoumengyang17/create-photo-flipbook-ui/releases/latest/download/wudu-chongqing-pages-hd-20261129.zip) — 逐页高清包（约 707 MiB，单页/跨页/纸片/索引）
 - **离线单文件**：[`docs/index.html`](docs/index.html)（约 54 MB，无外部依赖；在 GitHub 文件页右上角点 **Download raw file** 下载，双击即可在浏览器阅读）
 - **预览长图**：[76 页总览](project-records/05_预览图/总览_76页.jpg) ・ [3D 纸片总览](project-records/05_预览图/总览_39张3D.jpg)
+
+## 贡献与社区
+
+欢迎提交 Issue 与 Pull Request。参与前请阅读 [`CONTRIBUTING.md`](CONTRIBUTING.md)、[`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) 与 [`SECURITY.md`](SECURITY.md)，并使用 [`.github/ISSUE_TEMPLATE`](.github/ISSUE_TEMPLATE) 中的表单。`project-records/` 为历史归档、`docs/index.html` 为成品，请勿覆盖；版本变更见 [`CHANGELOG.md`](CHANGELOG.md)。
 
 ## 版权与边界
 

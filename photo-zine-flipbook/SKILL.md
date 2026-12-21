@@ -82,10 +82,12 @@ WebGL verification routine in `references/webgl-book.md`: wait for `#loader.done
 
 ## 3. Pre-delivery self-check
 
-Run `scripts/verify_book.py book_<ver>`:
+Run `scripts/verify_book.py book_<ver> [--page 940x1254] [--expect-spreads N]`:
 - every `file` exists and is 940×1254;
 - spread count = half the expected page count;
 - no duplicate `id`.
+
+The bundled `book-data.js` is a JavaScript object literal (unquoted keys, comments and trailing commas are allowed); `verify_book.py` parses it directly, validates that page paths stay inside `assets/pages/`, and reports malformed/missing files with a clear error instead of a traceback.
 
 ## References
 - `references/layout-and-type.md` — layouts, font sizes, colors, fonts, typography rules

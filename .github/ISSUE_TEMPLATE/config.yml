@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Read usage notes first
+    url: https://github.com/zhoumengyang17/create-photo-flipbook-ui/blob/main/create-photo-flipbook-ui/LOCAL-ENV.md
+    about: Python/PATH setup, local HTTP preview, headless screenshot check and cross-platform notes.
+  - name: Security vulnerability
+    url: https://github.com/zhoumengyang17/create-photo-flipbook-ui/security/advisories/new
+    about: Please report security issues privately, not as public issues.

@@ -10,6 +10,7 @@ import importlib
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -46,17 +47,38 @@ def scan(folder):
 
 @contextmanager
 def index_lock(collection):
-    import fcntl
-
-    with (collection / ".index.lock").open("a") as lock:
-        try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError as error:
-            raise RuntimeError("This collection is already being indexed; wait for that run") from error
-        try:
-            yield
-        finally:
-            fcntl.flock(lock, fcntl.LOCK_UN)
+    """Non-blocking per-collection lock that works on POSIX and Windows."""
+    lock_path = Path(collection) / ".index.lock"
+    with lock_path.open("a+b") as lock:
+        if os.name == "nt":
+            import msvcrt
+            lock.seek(0, os.SEEK_END)
+            if lock.tell() == 0:
+                lock.write(b"\0")
+                lock.flush()
+            lock.seek(0)
+            try:
+                msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+            except OSError as error:
+                raise RuntimeError("This collection is already being indexed; wait for that run") from error
+            try:
+                yield
+            finally:
+                lock.seek(0)
+                try:
+                    msvcrt.locking(lock.fileno(), msvcrt.LK_UNLCK, 1)
+                except OSError:
+                    pass
+        else:
+            import fcntl
+            try:
+                fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except OSError as error:
+                raise RuntimeError("This collection is already being indexed; wait for that run") from error
+            try:
+                yield
+            finally:
+                fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
 
 
 class SiglipBackend:
@@ -83,15 +105,20 @@ class SiglipBackend:
         inputs.mkdir()
         originals = {}
         for path in paths:
+            source_path = Path(path).resolve()
             # The upstream CLI fails when every input is unreadable. Decode first
             # so a corrupt-only refresh can still retain the usable collection.
             try:
-                with Image.open(path) as source:
+                with Image.open(source_path) as source:
                     source.load()
             except (OSError, ValueError):
                 continue
-            link = inputs / (photo_id(path) + Path(path).suffix.lower())
-            link.symlink_to(path)
+            link = inputs / (photo_id(path) + source_path.suffix.lower())
+            try:
+                link.symlink_to(source_path)
+            except OSError:
+                # Windows without Developer Mode cannot create symlinks; a copy keeps indexing usable.
+                shutil.copy2(source_path, link)
             originals[str(link)] = path
         if not originals:
             return {}
@@ -236,6 +263,8 @@ def collection_sheet(collection, output, count=25, *, query=None, threshold=0.0,
         indices = [round(i * (len(paths) - 1) / max(1, size - 1)) for i in range(size)]
         results = make_results([paths[i] for i in indices])
     else:
+        if backend is None:
+            raise ValueError("Search requires --engine-dir / PHOTO_SEARCH_ENGINE_DIR and an indexed collection")
         if backend.model_id != state["model_id"]:
             raise ValueError("Model changed; run index again to rebuild this collection")
         results = backend.search(snapshot, query, count, threshold) if paths else []
@@ -309,8 +338,11 @@ def main():
         missing = [name for name in ("index.py", "photo_search_engine.py") if not (directory / name).is_file()]
         if missing:
             raise ValueError("Missing engine files: " + ", ".join(missing))
-        python = directory / ".venv" / "bin" / "python"
-        result = {"engine_dir": str(directory), "suggested_python": str(python) if python.is_file() else None,
+        python = next((candidate for candidate in (
+            directory / ".venv" / "Scripts" / "python.exe",
+            directory / ".venv" / "bin" / "python",
+        ) if candidate.is_file()), None)
+        result = {"engine_dir": str(directory), "suggested_python": str(python) if python else None,
                   "current_python": sys.executable, "model_loaded": False,
                   "note": "Use an interpreter with the engine requirements installed for index and search."}
     elif args.command == "index":

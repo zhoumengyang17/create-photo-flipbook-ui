@@ -18,13 +18,15 @@ MUTED   = (150,140,124)   # small text/dates
 
 ## Fonts
 
-| Purpose | File |
+| Purpose | Default file |
 |---|---|
-| Handwritten title, handwritten lines | `C:\Windows\Fonts\hanyihuangkexingshufan.ttf` |
-| Body text, epigraphs | `NotoSerifSC-VF.ttf` |
-| Bold black display titles | `sanjiheisongtijicu.ttf` |
-| Small text, captions, dates | `NotoSansSC-VF.ttf` |
-| Numbers, timecodes | `consola.ttf` / `consolab.ttf` |
+| Handwritten title, handwritten lines | `hanyihuangkexingshufan.ttf` (`PHOTOBOOK_FONT_HAND`) |
+| Body text, epigraphs | `NotoSerifSC-VF.ttf` (`PHOTOBOOK_FONT_SERIF`) |
+| Bold black display titles | `sanjiheisongtijicu.ttf` (`PHOTOBOOK_FONT_DISPLAY`) |
+| Small text, captions, dates | `NotoSansSC-VF.ttf` (`PHOTOBOOK_FONT_SANS`) |
+| Numbers, timecodes | `consola.ttf` / `consolab.ttf` (`PHOTOBOOK_FONT_MONO`) |
+
+On Windows the default directory is `C:\Windows\Fonts`; set `PHOTOBOOK_FONT_DIR` to another directory on macOS/Linux (or to bundle fonts with a project), or override individual fonts with the `PHOTOBOOK_FONT_*` variables above. Missing fonts fall back to Pillow's default font so the renderer still runs on a clean machine.
 
 **Pitfall**: font paths are strings; to get a sized font you must call `F(FONT_HAND, 54)`; writing `FONT_HAND(54)` raises TypeError.
 

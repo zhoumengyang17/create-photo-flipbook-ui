@@ -1,0 +1,64 @@
+name: Bug report
+description: Report a reproducible problem in a script, skill instruction or the 3D reader.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for filing a bug. Please do not attach copyrighted project photographs; synthetic reproductions are preferred.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - create-photo-flipbook-ui SKILL.md / references
+        - 3D hardcover runtime (assets/3d-book)
+        - make_contact_sheet.py
+        - photo_library.py
+        - render_spreads.py
+        - retouch_paper.py
+        - verify_book.py
+        - serve_book.ps1
+        - Docs / packaging
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the actual behaviour and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      placeholder: |
+        1. Run `python ...`
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version, Pillow/numpy versions, browser (for reader issues).
+      placeholder: "Windows 11, Python 3.12, Pillow 11.x"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant output / traceback
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: I did not include personal paths, secrets or copyrighted photographs.
+          required: true
