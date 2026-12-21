@@ -2,6 +2,14 @@
 
 All notable changes to this repository are documented here. Versions follow the repository's small-version scheme (`1.0.0` → `1.0.0.1` → …); date-based release tags keep only the newest small revision of the same date series.
 
+## [1.0.0.2] - 2026-12-21
+
+### Fixed
+
+- **`create-photo-flipbook-ui/scripts/photo_library.py`**: `scan()` now resolves the requested source folder before calling `Path.is_relative_to()`, so relative paths and Windows short temp paths (for example `RUNNER~1` in GitHub Actions) no longer silently return an empty photo collection. A missing folder now raises a clear `ValueError` instead of returning `{}`.
+- Added a regression test that scans through a relative path and verifies missing-folder handling.
+- CI now passes on both Ubuntu and Windows (Python 3.10 and 3.12); version bumped to `1.0.0.2`, release tag updated to `v2026-11-29.2` (the previous `v2026-11-29.1` tag is removed; the three existing large assets are unchanged).
+
 ## [1.0.0.1] - 2026-12-21
 
 ### Fixed

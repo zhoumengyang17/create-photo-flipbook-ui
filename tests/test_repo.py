@@ -49,7 +49,7 @@ class RepoLayoutTests(unittest.TestCase):
 
     def test_marketplace_version_and_skills(self):
         manifest = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["metadata"]["version"], "1.0.0.1")
+        self.assertEqual(manifest["metadata"]["version"], "1.0.0.2")
         plugin = manifest["plugins"][0]
         self.assertEqual(plugin["name"], "create-photo-flipbook-ui")
         self.assertEqual(plugin["skills"], ["./create-photo-flipbook-ui", "./photo-zine-flipbook"])
@@ -72,7 +72,7 @@ class RepoLayoutTests(unittest.TestCase):
         for readme in ("README.md", "README.zh-CN.md"):
             text = (ROOT / readme).read_text(encoding="utf-8")
             self.assertIn("actions/workflows/ci.yml/badge.svg", text)
-            self.assertIn("v2026-11-29.1", text)
+            self.assertIn("v2026-11-29.2", text)
             self.assertIn("CHANGELOG.md", text)
             self.assertIn("CONTRIBUTING.md", text)
 
@@ -364,6 +364,18 @@ class ToolTests(unittest.TestCase):
         found = scan.scan(folder)
         self.assertEqual(len(found), 2)
         self.assertTrue(all(Path(p).is_absolute() for p in found))
+
+        # A relative/non-resolved folder argument must resolve to the same root;
+        # short Windows temp paths (RUNNER~1) previously caused scan() to return {}.
+        old_cwd = os.getcwd()
+        try:
+            os.chdir(self.tmp)
+            relative_found = scan.scan(Path("photos"))
+        finally:
+            os.chdir(old_cwd)
+        self.assertEqual(set(relative_found), set(found))
+        with self.assertRaises(ValueError):
+            scan.scan(self.tmp / "does-not-exist")
 
 
 if __name__ == "__main__":

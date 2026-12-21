@@ -3,7 +3,7 @@
 **English** | [简体中文](README.zh-CN.md)
 
 [![CI](https://github.com/zhoumengyang17/create-photo-flipbook-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/zhoumengyang17/create-photo-flipbook-ui/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-1.0.0.1-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.0.0.2-blue.svg)](CHANGELOG.md)
 [![Release](https://img.shields.io/github/v/release/zhoumengyang17/create-photo-flipbook-ui?label=release)](https://github.com/zhoumengyang17/create-photo-flipbook-ui/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -117,7 +117,7 @@ Full-resolution page exports, 3D paper pages and per-version project archives ar
 ## Download & share
 
 - **Online flipbook**: <https://zhoumengyang17.github.io/create-photo-flipbook-ui/> (GitHub Pages; ~54 MB on first load, Wi-Fi recommended)
-- **Release downloads** ([v2026-11-29.1 release page](https://github.com/zhoumengyang17/create-photo-flipbook-ui/releases/tag/v2026-11-29.1), with SHA-256 checksums). Asset filenames are ASCII for command-line and cross-platform compatibility; the original Chinese names are kept in the asset labels:
+- **Release downloads** ([v2026-11-29.2 release page](https://github.com/zhoumengyang17/create-photo-flipbook-ui/releases/tag/v2026-11-29.2), with SHA-256 checksums). Asset filenames are ASCII for command-line and cross-platform compatibility; the original Chinese names are kept in the asset labels:
   - [`wudu-chongqing-photobook-2x-20261129.html`](https://github.com/zhoumengyang17/create-photo-flipbook-ui/releases/latest/download/wudu-chongqing-photobook-2x-20261129.html) — single-file flipbook (~54 MiB, 2× ultra-HD, no external dependencies)
   - [`wudu-chongqing-3d-paper-pages-20261129.zip`](https://github.com/zhoumengyang17/create-photo-flipbook-ui/releases/latest/download/wudu-chongqing-3d-paper-pages-20261129.zip) — 3D transparent paper-pages pack (~377 MiB, 39 PNG + cover/back cover)
   - [`wudu-chongqing-pages-hd-20261129.zip`](https://github.com/zhoumengyang17/create-photo-flipbook-ui/releases/latest/download/wudu-chongqing-pages-hd-20261129.zip) — high-resolution page-export pack (~707 MiB, single pages / spreads / paper pages / index)

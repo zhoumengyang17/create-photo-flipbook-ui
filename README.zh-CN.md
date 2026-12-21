@@ -3,7 +3,7 @@
 [English](README.md) | 简体中文
 
 [![CI](https://github.com/zhoumengyang17/create-photo-flipbook-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/zhoumengyang17/create-photo-flipbook-ui/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-1.0.0.1-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.0.0.2-blue.svg)](CHANGELOG.md)
 [![Release](https://img.shields.io/github/v/release/zhoumengyang17/create-photo-flipbook-ui?label=release)](https://github.com/zhoumengyang17/create-photo-flipbook-ui/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -104,7 +104,7 @@ python -m unittest discover -s tests -v
 ## 分享与下载
 
 - **在线翻页**：<https://zhoumengyang17.github.io/create-photo-flipbook-ui/>（GitHub Pages，首次加载约 54 MB，建议 Wi-Fi 下打开）
-- **Release 打包下载**（[v2026-11-29.1 发布页](https://github.com/zhoumengyang17/create-photo-flipbook-ui/releases/tag/v2026-11-29.1)，附 SHA-256 校验）。为兼容命令行与各系统解压，附件为 ASCII 文件名，中文原名见 Release 资产标签：
+- **Release 打包下载**（[v2026-11-29.2 发布页](https://github.com/zhoumengyang17/create-photo-flipbook-ui/releases/tag/v2026-11-29.2)，附 SHA-256 校验）。为兼容命令行与各系统解压，附件为 ASCII 文件名，中文原名见 Release 资产标签：
   - [`wudu-chongqing-photobook-2x-20261129.html`](https://github.com/zhoumengyang17/create-photo-flipbook-ui/releases/latest/download/wudu-chongqing-photobook-2x-20261129.html) — 成品翻页书单文件（约 54 MiB，超清 2×，无外部依赖）
   - [`wudu-chongqing-3d-paper-pages-20261129.zip`](https://github.com/zhoumengyang17/create-photo-flipbook-ui/releases/latest/download/wudu-chongqing-3d-paper-pages-20261129.zip) — 3D 透明纸片包（约 377 MiB，39 张 PNG + 封面封底）
   - [`wudu-chongqing-pages-hd-20261129.zip`](https://github.com/zhoumengyang17/create-photo-flipbook-ui/releases/latest/download/wudu-chongqing-pages-hd-20261129.zip) — 逐页高清包（约 707 MiB，单页/跨页/纸片/索引）

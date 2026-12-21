@@ -41,8 +41,20 @@ def fingerprint(path):
 
 def scan(folder):
     """Resolve paths and exclude symlinks escaping the requested source folder."""
-    paths = {p.resolve() for p in folder.rglob("*") if p.suffix.lower() in EXTENSIONS and p.is_file()}
-    return {str(p): fingerprint(p) for p in sorted(paths) if p.is_relative_to(folder)}
+    folder = Path(folder).expanduser().resolve()
+    if not folder.is_dir():
+        raise ValueError(f"Photo folder does not exist: {folder}")
+    paths = set()
+    for candidate in folder.rglob("*"):
+        if candidate.suffix.lower() not in EXTENSIONS or not candidate.is_file():
+            continue
+        try:
+            resolved = candidate.resolve()
+        except OSError:
+            continue
+        if resolved.is_relative_to(folder):
+            paths.add(resolved)
+    return {str(p): fingerprint(p) for p in sorted(paths)}
 
 
 @contextmanager
