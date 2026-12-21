@@ -59,6 +59,27 @@ photo-zine-flipbook/
 /plugin install create-photo-flipbook-ui@create-photo-flipbook-ui
 ```
 
+### Download packaged skills (no git required)
+
+Open the [Releases page](https://github.com/zhoumengyang17/create-photo-flipbook-ui/releases/latest) and download the ready-to-use packages:
+
+- `create-photo-flipbook-ui-skills-all.zip` — both skills (the archive top level holds the two skill folders directly; unzip into your skills directory)
+- `create-photo-flipbook-ui.zip` — main skill: creative direction, spread generation and 3D runtime
+- `photo-zine-flipbook.zip` — companion production workflow skill
+- Documentation: `README.zh-CN.md`, `README.md`, `LICENSE`, `NOTICE.md`, `requirements.txt`
+- `SHA256SUMS-skills.txt` — SHA-256 checksums for the skill zip packages
+
+```bash
+unzip create-photo-flipbook-ui-skills-all.zip -d ~/.claude/skills/
+# or ~/.agents/skills/
+```
+
+Windows PowerShell:
+
+```powershell
+Expand-Archive .\create-photo-flipbook-ui-skills-all.zip -DestinationPath "$env:USERPROFILE\.claude\skills"
+```
+
 ### Manual install (any Agent Skills–compatible client)
 
 Copy both `create-photo-flipbook-ui/` and `photo-zine-flipbook/` into the skills directory of any AI client that supports Skills, e.g. `~/.agents/skills/`, `~/.claude/skills/` or Doubao's user skill directory. The entry point is each directory's `SKILL.md`. Keep the folder name identical to the `name` field in `SKILL.md`. The two skills were used together on the Chongqing book (see below) — install both.

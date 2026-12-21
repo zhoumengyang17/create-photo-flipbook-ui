@@ -50,6 +50,27 @@ photo-zine-flipbook/
 └── scripts/                 render_spreads.py、retouch_paper.py、verify_book.py、serve_book.ps1
 ```
 
+### 从 Releases 下载技能包（无需 git）
+
+打开 [Releases 页面](https://github.com/zhoumengyang17/create-photo-flipbook-ui/releases/latest) 下载即用压缩包：
+
+- `create-photo-flipbook-ui-skills-all.zip` — 两个技能合集（压缩包顶层直接是两个技能文件夹，解压到 skills 目录即可）
+- `create-photo-flipbook-ui.zip` — 主技能：创意方向、跨页生成与 3D 运行时
+- `photo-zine-flipbook.zip` — 配套工程规程技能
+- 说明文档：`README.zh-CN.md`、`README.md`、`LICENSE`、`NOTICE.md`、`requirements.txt`
+- `SHA256SUMS-skills.txt` — 压缩包 SHA-256 校验值
+
+```bash
+unzip create-photo-flipbook-ui-skills-all.zip -d ~/.claude/skills/
+# 或 ~/.agents/skills/
+```
+
+Windows PowerShell：
+
+```powershell
+Expand-Archive .\create-photo-flipbook-ui-skills-all.zip -DestinationPath "$env:USERPROFILE\.claude\skills"
+```
+
 安装：把 `create-photo-flipbook-ui/` 与 `photo-zine-flipbook/` 两个目录一起放进任意支持 Skill 的 AI 客户端技能目录，如 `~/.agents/skills/`、`~/.claude/skills/` 或豆包的用户技能目录。入口文件是各自目录下的 `SKILL.md`；两个技能在重庆那本书里是配套使用的，建议一起安装。
 
 依赖：Python 3.10+、Pillow 与 numpy（`python -m pip install -r requirements.txt`；opencv-python 可选）。预览请走本地 HTTP 服务（`python -m http.server --bind 127.0.0.1`），不要用 `file://` 直接打开 `assets/3d-book/index.html`（Three.js 纹理会被 CORS 拦截）；Windows 下也可用 `photo-zine-flipbook/scripts/serve_book.ps1 -Root <书目录> -Port 4185`。`photo_library.py` 的语义检索需要外部 photo-search 引擎，未安装时可退回「浏览文件夹 + make_contact_sheet.py 出联络表」。
